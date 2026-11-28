@@ -96,7 +96,9 @@
     [['chat', 't', 'Ana respondió', 'El chat queda con el anuncio'], ['star', 'g', 'Ana · ★ 4,9', '23 calificaciones']],
     [['calendar', 't', 'Visita confirmada', '29/11 · 10:00'], ['pin', 'g', 'Dirección exacta', 'Se comparte al confirmar']],
     [['doc', 'c', 'Propuesta de contrato', 'Ana definió los términos'], ['check', 't', 'Contrato activo', 'Lo aceptaste desde la app']],
-    [['ticket', 'g', 'Mari se unió', 'Con un código de invitación'], ['users', 't', 'Convivencia activa', 'Cuarto 3 · San Pedro']],
+    // La tarjeta pasa de «Pendiente» a «Activa»: aceptó la propuesta. Con un
+    // código de invitación nace activa, sin pasar por pendiente.
+    [['check', 'g', 'Mari aceptó', 'La convivencia que le propusiste'], ['users', 't', 'Convivencia activa', 'Cuarto 3 · San Pedro']],
     [['coins', 'c', 'Contrapropuesta', 'Deducciones: ₡12.000'], ['check', 't', 'Acuerdo alcanzado', 'Devolución: ₡228.000']],
   ];
   const chipEls = $$('.chipc');

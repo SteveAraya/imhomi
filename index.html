@@ -106,6 +106,8 @@
     <g id="i-shield"><path d="M12 3l7 2.8V11c0 4.3-2.9 7.8-7 9.4-4.1-1.6-7-5.1-7-9.4V5.8L12 3Z"/><path d="M9 11.8l2 2 4-4"/></g>
     <g id="i-clock"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></g>
     <g id="i-tag"><path d="M11 3H4.5A1.5 1.5 0 0 0 3 4.5V11l9.5 9.5a1.5 1.5 0 0 0 2.1 0l6-6a1.5 1.5 0 0 0 0-2.1L11 3Z"/><circle cx="7.5" cy="7.5" r="1.2"/></g>
+    <g id="i-receipt"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></g>
+    <g id="i-forum"><path d="M15 9.5a5 5 0 0 1-5 5H7l-3 2.2V13a5 5 0 0 1-.5-2.2v-.3a5 5 0 0 1 5-5h1.5a5 5 0 0 1 5 5Z"/><path d="M17.5 9a4 4 0 0 1 2.5 3.7V16l-2.2-1.6H16a4 4 0 0 1-3.5-2"/></g>
     <g id="i-doc"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5L14 3Z"/><path d="M13.5 3v5h5"/><path d="M9 16.5c1.5-3.5 3-3.5 4.5 0"/></g>
     <g id="i-pin"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"/><circle cx="12" cy="11" r="2.2"/></g>
     <g id="i-swap"><path d="M4 8h13l-3-3M20 16H7l3 3"/></g>
@@ -160,7 +162,7 @@
   <div class="hdr-end">
     <!-- Pausa de todo lo que se mueve solo (WCAG 2.2.2) -->
     <button class="pause" id="pause" type="button"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span class="pause-t">Pausar animaciones</span></button>
-    <a href="#descargar" class="btn btn--coral btn--sm magnet">Descargar</a>
+    <a href="#descargar" class="btn btn--coral btn--sm magnet">Bajar la app</a>
   </div>
 </header>
 
@@ -236,19 +238,21 @@
               <div class="m-bd"></div>
               <div class="m-shdr"><span class="m-circ"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><div><b>San Pedro</b><small>San José · 12 resultados</small></div><span class="m-circ f"><svg class="ln" viewBox="0 0 24 24"><use href="#i-tune"/></svg><em>4</em></span></div>
               <div class="m-fchips"><span class="m-chip c-t"><svg class="fl" viewBox="0 0 24 24"><use href="#m-house"/></svg>Casas</span><span class="m-chip c-t"><svg class="fl" viewBox="0 0 24 24"><use href="#m-ugroup"/></svg>Roomie</span><span class="m-chip c-t"><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span><span class="m-chip c-t"><svg class="fl" viewBox="0 0 24 24"><use href="#m-locdot"/></svg>San Pedro</span></div>
+              <!-- La tarjeta de búsqueda de la app hoy (B9, decisiones 35, 49 y 54): un cuarto con sus cupos y quién vive ahí, lo que incluye el precio en neutro y la calificación con su rol. -->
               <div class="m-card a" style="--d:3350">
                 <div class="m-photo">
                   <svg class="scene" viewBox="0 0 350 170" preserveAspectRatio="xMidYMid slice"><circle cx="268" cy="54" r="26" fill="#FFE3A0" opacity=".85"/><path d="M0 128 Q90 98 180 120 T350 110 V170 H0Z" fill="#3F7D7B"/><path d="M0 150 Q120 128 230 146 T350 140 V170 H0Z" fill="#2E6461"/><g transform="translate(122 62)"><rect x="66" y="14" width="10" height="20" fill="#2B1D15"/><path d="M-4 52 L46 12 L96 52Z" fill="#2B1D15"/><rect x="8" y="50" width="76" height="52" fill="#CB4F2F"/><rect x="18" y="60" width="22" height="20" rx="2" fill="#FFCE63"/><path d="M29 60v20M18 70h22" stroke="#B98B4E" stroke-width="2"/><rect x="56" y="66" width="17" height="36" rx="2" fill="#2B1D15"/></g><ellipse cx="96" cy="150" rx="26" ry="18" fill="#4A8B87"/><ellipse cx="262" cy="148" rx="20" ry="15" fill="#4A8B87"/></svg>
-                  <span class="m-chip ov c-tl m-tlc">Casas</span>
-                  <span class="m-tr"><span class="m-chip ov c-w"><svg class="ln" viewBox="0 0 24 24"><use href="#i-photo"/></svg>6</span><span class="m-fav" style="--d:4700"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+                  <span class="m-chip ov c-tl m-tlc"><svg class="ln" viewBox="0 0 24 24"><use href="#i-verified"/></svg>Verificado</span>
+                  <span class="m-tr"><span class="m-fav" style="--d:4700"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+                  <span class="m-br"><span class="m-chip ov c-w"><svg class="ln" viewBox="0 0 24 24"><use href="#i-photo"/></svg>6</span></span>
                 </div>
                 <div class="m-info">
-                  <div class="m-tl"><b>Cuarto en casa compartida</b><span class="m-chip c-t"><svg class="ln" viewBox="0 0 24 24"><use href="#i-verified"/></svg>Verificado</span></div>
-                  <div class="m-meta"><svg class="fl" viewBox="0 0 24 24" style="color:#E6B840"><use href="#i-star"/></svg><strong>4,9</strong>como anfitrión · 23 calificaciones</div>
-                  <div class="m-meta"><svg class="ln" viewBox="0 0 24 24" style="color:#4ECDC4;width:13px;height:13px"><use href="#i-pin"/></svg>San Pedro · hace 2 días</div>
-                  <div class="m-tags"><span class="m-chip c-b"><svg class="fl" viewBox="0 0 24 24"><use href="#m-door"/></svg>Cuarto</span><span class="m-chip c-o"><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span><span class="m-incl"><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg>Incluye agua y luz</span></div>
-                  <div class="m-specs"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-bed"/></svg>3 hab</span><i></i><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-shower"/></svg>2 baños</span><i></i><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-ruler"/></svg>120 m²</span></div>
-                  <div class="m-price"><b>₡240.000</b><small>al mes</small></div>
+                  <div class="m-tl"><b>Cuarto en casa compartida</b></div>
+                  <div class="m-kind">Cuarto · San Pedro, Montes de Oca</div>
+                  <div class="m-facts"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-shower"/></svg>Baño propio</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-door"/></svg>1 cupo libre</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-users"/></svg>Viven 2</span></div>
+                  <div class="m-attrs"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-calendar"/></svg>Disponible desde el 1 dic</span><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span></div>
+                  <div class="m-incl"><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg>Incluye agua, internet y basura</div>
+                  <div class="m-prow"><div class="m-price"><b>₡240.000</b><small>al mes</small></div><span class="m-rate"><svg class="fl" viewBox="0 0 24 24"><use href="#i-star"/></svg><strong>4,9</strong>como anfitrión (23)</span></div>
                 </div>
               </div>
               <div class="m-card a" style="--d:3550"><div class="m-photo" style="background:linear-gradient(160deg,#3F7D7B,#1E3842)"></div></div>
@@ -301,9 +305,9 @@
             </div>
             <div class="sv v2" style="--sw:2900ms">
               <div class="m-bd"></div>
-              <div class="m-phdr"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="m-phic"><svg class="fl" viewBox="0 0 24 24"><use href="#m-calcheck"/></svg></span><div><b>Mis Visitas</b><small>Agendá y gestioná tus visitas</small></div></div>
-              <div class="m-seg"><span class="sel"><svg class="fl" viewBox="0 0 24 24"><use href="#m-plane"/></svg>Solicité</span><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-inbox"/></svg>Recibidas</span></div>
-              <div class="m-fcs"><span class="m-fc"><i></i>1 total</span><span class="m-fc"><span class="xf" style="--d:4300"><span class="c-y" style="display:inline-flex;align-items:center;gap:6px"><i style="background:#E6B840"></i>1 pendientes</span><span style="display:inline-flex;align-items:center;gap:6px"><i style="background:#2A9D8F"></i>1 confirmadas</span></span></span></div>
+              <div class="m-phdr"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="m-phic"><svg class="fl" viewBox="0 0 24 24"><use href="#m-calcheck"/></svg></span><div><b>Mis visitas</b><small>Las que pediste y las que te piden</small></div></div>
+              <div class="m-seg"><span class="sel"><svg class="fl" viewBox="0 0 24 24"><use href="#m-plane"/></svg>Pedí</span><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-inbox"/></svg>Recibidas</span></div>
+              <div class="m-fcs"><span class="m-fc"><i></i>1 total</span><span class="m-fc"><span class="xf" style="--d:4300"><span class="c-am" style="display:inline-flex;align-items:center;gap:6px"><i style="background:#FFB347"></i>1 pendiente</span><span style="display:inline-flex;align-items:center;gap:6px"><i style="background:#2ECC71"></i>1 confirmada</span></span></span></div>
               <div class="m-gh go" style="--d:4300"><i></i><span class="xf" style="--d:4300"><span>Pendientes</span><span>Confirmadas</span></span></div>
               <div class="m-vcard go a" style="--d:3150">
                 <div class="m-vt">Cuarto en casa compartida</div>
@@ -320,45 +324,46 @@
           <div class="scr">
             <div class="sv">
               <div class="m-bd"></div>
-              <div class="m-ctop"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><b>Detalle del contrato</b><span class="xf" style="--d:2650"><span class="m-sbadge c-co">Pendiente</span><span class="m-sbadge c-t">Activo</span></span></div>
+              <div class="m-ctop"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><b>Contrato</b><span class="xf" style="--d:2650"><span class="m-sbadge c-am">Pendiente</span><span class="m-sbadge c-g">Activo</span></span></div>
               <div class="m-cs">
-                <div class="m-chero go a" style="--d:100;--hd:2650"><span class="m-chico"><span class="xf" style="--d:2650"><svg class="ln" viewBox="0 0 24 24"><use href="#i-hourglass"/></svg><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg></span></span><div><b>Cuarto en casa compartida</b><small>San José - Montes de Oca</small></div></div>
-                <div class="m-sec a" style="--d:200"><svg class="fl" viewBox="0 0 24 24"><use href="#m-ugroup"/></svg>PARTES</div>
-                <div class="m-parties a" style="--d:260">
-                  <div class="m-party c-t"><span class="m-pav">AR<em>★</em></span><small>Propietario</small><b>Ana Rodríguez</b><u>Ver calificaciones</u></div>
-                  <div class="m-party c-co"><span class="m-pav">DM<em>★</em></span><small>Inquilino</small><b>Daniel Mora</b><u>Ver calificaciones</u></div>
+                <div class="m-chero go a" style="--d:100;--hd:2650"><b>Cuarto en casa compartida</b><small>San José · Montes de Oca</small>
+                  <div class="m-cif"><span><small>Renta al mes</small><b class="big">₡240.000</b></span><span><small>Empieza</small><b>1 dic 2026</b></span><span><small>Hasta el</small><b>1 dic 2027</b></span></div>
                 </div>
-                <div class="m-sec a" style="--d:340"><svg class="fl" viewBox="0 0 24 24"><use href="#m-doc"/></svg>TÉRMINOS DEL CONTRATO</div>
-                <div class="m-terms a" style="--d:400">
-                  <div class="m-term"><small>Renta mensual</small><b class="t">₡240.000</b></div>
+                <div class="m-sec a" style="--d:200"><svg class="fl" viewBox="0 0 24 24"><use href="#m-doc"/></svg>TÉRMINOS DEL CONTRATO</div>
+                <div class="m-terms a" style="--d:260">
+                  <div class="m-term"><small>Inicio</small><b>1 dic 2026</b></div>
                   <div class="m-term"><small>Día de pago</small><b>Día 5</b></div>
-                  <div class="m-term"><small>Inicio</small><b>1 Dic 2026</b></div>
-                  <div class="m-term"><small>Vencimiento</small><b>1 Dic 2027</b></div>
                 </div>
-                <div class="m-dep a" style="--d:480"><svg class="ln" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Depósito de garantía: <b>₡240.000</b></div>
+                <div class="m-dep a" style="--d:320"><svg class="ln" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Depósito de garantía: <b>₡240.000</b></div>
+                <div class="m-sec a" style="--d:380"><svg class="fl" viewBox="0 0 24 24"><use href="#m-ugroup"/></svg>PARTES</div>
+                <div class="m-parties a" style="--d:440">
+                  <div class="m-party c-t"><span class="m-pav">AR</span><span><small>Propietario</small><b>Ana Rodríguez</b><u>Ver calificaciones</u></span></div>
+                  <div class="m-party c-co"><span class="m-pav">DM</span><span><small>Inquilino</small><b>Daniel Mora</b><u>Ver calificaciones</u></span></div>
+                </div>
               </div>
               <div class="m-bact"><div class="xf blk" style="--d:2650"><div class="m-pair"><span class="m-btn2 scd red">Rechazar</span><span class="m-btn2 pri tap" style="--t:2450">Aceptar contrato</span></div><div class="m-pair"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Ir al chat</span><span class="m-btn2 ic scd"><svg class="ln" viewBox="0 0 24 24" style="stroke-width:2.6"><path d="M12 5v14M5 12h14"/></svg></span></div></div></div>
               <i class="m-touch" style="left:287px;top:791px;--t:2450"></i>
             </div>
           </div>
 
-          <!-- 5 · Convivir: las convivencias, con un roomie que se acaba de sumar -->
+          <!-- 5 · Convivir: las convivencias como las ve la anfitriona hoy (M15): una sola acción principal cuando le toca algo, y los accesos de todos los días en píldoras. Un roomie que se acaba de sumar. -->
           <div class="scr">
             <div class="sv">
               <div class="m-bd"></div>
-              <div class="m-phdr"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="m-phic"><svg class="fl" viewBox="0 0 24 24"><use href="#m-ugroup"/></svg></span><div><b>Convivencias</b><small>Con quién compartís y quién comparte con vos</small></div><span class="m-circ s"><svg class="fl" viewBox="0 0 24 24" style="color:#2A9D8F"><use href="#m-env"/></svg></span></div>
-              <div class="m-tabbar"><span class="sel">Mis roomies</span><span>Donde vivo</span></div>
+              <div class="m-phdr"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><div><b>Mis convivencias</b><small>Con quién vivís</small></div><span class="m-circ s"><svg class="fl" viewBox="0 0 24 24" style="color:#2A9D8F"><use href="#m-env"/></svg></span></div>
+              <div class="m-fcs"><span class="m-fc sel"><i></i>Mis roomies · 2</span><span class="m-fc"><i></i>Donde vivo · 0</span></div>
               <div class="m-rcard a" style="--d:600">
-                <div class="m-rt"><b>Cuarto 3 · San Pedro</b><span class="xf" style="--d:2300"><span class="m-st c-b">Pendiente</span><span class="m-st c-g">Activa</span></span></div>
-                <p>Tu roomie: Mari Solís</p><p>₡120.000 por mes</p>
+                <div class="m-rt"><b>Cuarto 3 · San Pedro</b><span class="m-rst"><span class="xf" style="--d:2300"><span class="m-st c-am">Pendiente</span><span class="m-st c-g">Activa</span></span><svg class="fl m-kebab" viewBox="0 0 24 24"><use href="#m-more"/></svg></span></div>
+                <p>Tu roomie: Mari Solís</p><p>₡120.000 al mes · depósito de ₡120.000</p><p>Desde el 1 de diciembre de 2026</p>
                 <p class="m-rn"><svg class="ln" viewBox="0 0 24 24"><use href="#i-info"/></svg>Este depósito se lo devolvés vos, no el propietario.</p>
-                <div class="m-pair m-reveal" style="--d:2500"><span class="m-btn2 scd">Inventario</span><span class="m-btn2 scd red">Terminar convivencia</span></div>
+                <div class="xf blk" style="--d:2300"><div class="m-btn2 scd m-rmain">Ver la propuesta</div><div class="m-btn2 pri m-rmain">Registrar el depósito</div></div>
+                <div class="m-acc"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Chat</span><span class="m-reveal" style="--d:2500"><svg class="ln" viewBox="0 0 24 24"><use href="#i-receipt"/></svg>Recibos</span><span class="m-reveal" style="--d:2550"><svg class="ln" viewBox="0 0 24 24"><use href="#i-forum"/></svg>Incidencias</span><span class="m-reveal" style="--d:2600"><svg class="ln" viewBox="0 0 24 24"><use href="#i-clipboard"/></svg>Inventario</span></div>
               </div>
               <div class="m-rcard a" style="--d:250">
-                <div class="m-rt"><b>Cuarto 2 · San Pedro</b><span class="m-st c-g">Activa</span></div>
-                <p>Tu roomie: Dani Mora</p><p>₡120.000 por mes</p>
+                <div class="m-rt"><b>Cuarto 2 · San Pedro</b><span class="m-rst"><span class="m-st c-g">Activa</span><svg class="fl m-kebab" viewBox="0 0 24 24"><use href="#m-more"/></svg></span></div>
+                <p>Tu roomie: Dani Mora</p><p>₡120.000 al mes · depósito de ₡120.000</p><p>Desde el 1 de agosto de 2026</p>
                 <p class="m-rn"><svg class="ln" viewBox="0 0 24 24"><use href="#i-info"/></svg>Este depósito se lo devolvés vos, no el propietario.</p>
-                <div class="m-pair"><span class="m-btn2 scd">Inventario</span><span class="m-btn2 scd red">Terminar convivencia</span></div>
+                <div class="m-acc"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Chat</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-receipt"/></svg>Recibos</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-forum"/></svg>Incidencias</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-clipboard"/></svg>Inventario</span></div>
               </div>
             </div>
           </div>
@@ -367,16 +372,16 @@
           <div class="scr">
             <div class="sv" id="svSettle">
               <div class="m-bd"></div>
-              <div class="m-ctop"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><b>Detalle del contrato</b><span class="m-sbadge c-am">Liquidando</span></div>
+              <div class="m-ctop"><span class="m-circ s"><svg class="ln" viewBox="0 0 24 24"><use href="#i-back"/></svg></span><b>Contrato</b><span class="m-sbadge c-am">Liquidando</span></div>
               <div class="m-cs">
                 <div class="m-sec a" style="--d:0"><svg class="ln" viewBox="0 0 24 24"><use href="#i-shield"/></svg>LIQUIDACIÓN DEL DEPÓSITO</div>
                 <div class="m-settle a" style="--d:120">
                   <div class="m-srow"><span class="m-spill" id="sPill">Pendiente de aprobación del inquilino</span><span class="m-timer"><svg class="ln" viewBox="0 0 24 24"><use href="#i-timer"/></svg>2d 5h</span></div>
-                  <div class="m-amts"><div class="m-amt c-tl"><small>Depósito</small><b>₡240.000</b></div><div class="m-amt c-r"><small>Deducciones</small><b id="sDed">₡30.000</b></div><div class="m-amt c-g"><small>A devolver</small><b id="sRet">₡210.000</b></div></div>
+                  <div class="m-amts"><div class="m-amt c-w"><small>Depósito</small><b>₡240.000</b></div><div class="m-amt c-w"><small>Deducciones</small><b id="sDed">₡30.000</b></div><div class="m-amt c-g"><small>A devolver</small><b id="sRet">₡210.000</b></div></div>
                   <p class="m-sub">DEDUCCIONES</p>
                   <div class="m-ded"><span>Pintura del cuarto</span><b>₡18.000</b></div>
                   <div class="m-ded"><span>Llave del lavatorio</span><b>₡12.000</b></div>
-                  <div class="m-nb c-r s1"><div><strong>Argumento del inquilino</strong>La pintura ya estaba así cuando entré.</div></div>
+                  <div class="m-nb c-am s1"><div><strong>Argumento del inquilino</strong>La pintura ya estaba así cuando entré.</div></div>
                   <p class="m-sub">HISTORIAL</p>
                   <div class="m-hist"><i></i>Propuesta inicial<b>₡30.000</b><small>3 dic 2027</small></div>
                   <div class="m-hist s1"><i></i>Contrapropuesta<b>₡12.000</b><small>4 dic 2027</small></div>
@@ -384,7 +389,7 @@
                   <div class="m-done s2"><span class="ic"><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg></span><div><b>Acuerdo alcanzado</b><small>Devolución: ₡228.000</small></div></div>
                 </div>
               </div>
-              <div class="m-bact"><div class="m-pair s0"><span class="m-btn2 scd tap" style="--t:2100">Contraproponer</span><span class="m-btn2 pri">Aceptar</span></div><p class="m-wait s1 s1x">Esperando la respuesta de la otra parte.</p><div class="m-pair s2"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24"><use href="#i-star"/></svg>Calificar a Ana</span></div></div>
+              <div class="m-bact"><div class="m-pair s0"><span class="m-btn2 scd amb tap" style="--t:2100">Contraproponer</span><span class="m-btn2 pri">Aceptar la liquidación</span></div><p class="m-wait s1 s1x">Esperando la respuesta de la otra parte.</p><div class="m-pair s2"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24"><use href="#i-star"/></svg>Calificar a Ana</span></div></div>
               <i class="m-touch" style="left:103px;top:791px;--t:2100"></i>
             </div>
           </div>

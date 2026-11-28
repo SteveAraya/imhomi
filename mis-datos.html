@@ -35,13 +35,20 @@
       <a href="privacy.html">Privacidad</a>
       <a href="terms.html">Términos</a>
     </nav>
-    <a href="./#descargar" class="btn btn--coral btn--sm">Descargar</a>
+    <!-- "Bajar la app" y no "Descargar", en todas las páginas: en esta
+         "Descargar" es bajar tus datos y el botón de la cabecera competía con
+         el de la página (prueba en dispositivos 1, M7). El mismo rótulo en
+         todo el sitio, con el verbo y lo que se baja. -->
+    <a href="./#descargar" class="btn btn--coral btn--sm">Bajar la app</a>
   </header>
 
   <main id="main" class="legal">
     <div class="legal-in">
       <span class="eyebrow">Tu cuenta</span>
       <h1>Descargar mis <span class="serif">datos</span></h1>
+      <!-- La app guarda la copia y abre la hoja de compartir del teléfono
+           (decisión 17). Acá se llega cuando el teléfono no pudo abrirla y la
+           persona eligió bajarla en el navegador: la web sigue ofreciéndola. -->
       <p class="date">Llegaste acá desde la app: Más › Mi cuenta › Descargar mis datos.</p>
 
       <!-- Sin JavaScript no se puede llamar a la API: se dice, con la salida. -->
@@ -69,8 +76,10 @@
 
       <section id="datos-done" class="revert" hidden>
         <div class="revert-ok" role="status">
-          <h2 id="datos-done-title" tabindex="-1">Listo: tu copia se descargó</h2>
-          <p>Buscala en tus descargas como <strong id="datos-file"></strong>.</p>
+          <!-- No "se descargó": el navegador todavía puede estar preguntando
+               si bajarla (Safari lo hace), y la página lo afirmaba antes. -->
+          <h2 id="datos-done-title" tabindex="-1">Tu copia está lista</h2>
+          <p>Si el navegador te pregunta, tocá <strong>Descargar</strong>. Después la encontrás en tus descargas como <strong id="datos-file"></strong>.</p>
         </div>
         <p>Si querés corregir algo, hacelo desde la app, en Más › Mi cuenta. Para lo que no puedas hacer desde ahí, escribinos a <a href="mailto:soporte@imhomi.com">soporte@imhomi.com</a> desde el correo de tu cuenta: te respondemos dentro de los 5 días hábiles. Más detalles en la <a href="privacy.html#derechos">Política de privacidad</a>.</p>
       </section>

@@ -1,9 +1,11 @@
 /* =====================================================================
    ImHomi · descargar una copia de los datos
-   La app pide un enlace de 10 minutos y lo abre acá: el token va después
-   del #, así no llega a ningún servidor ni queda en sus registros. Esta
-   página se lo manda a la API, recibe la copia y la baja como archivo.
-   La app sola no tiene cómo guardar un archivo; el navegador sí.
+   La app guarda la copia ella misma y abre la hoja de compartir del
+   teléfono (decisión 17). Cuando el teléfono no puede, ofrece este camino:
+   pide un enlace de 10 minutos y lo abre acá. El token va después del #,
+   así no llega a ningún servidor ni queda en sus registros. Esta página se
+   lo manda a la API, recibe la misma copia y la baja como archivo, con el
+   mismo nombre que le pone la app.
    Sin librerías.
    ===================================================================== */
 (() => {
