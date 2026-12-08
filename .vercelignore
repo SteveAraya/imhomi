@@ -1,2 +1,4 @@
 # Las pruebas de la web corren en la compu (`node --test tests/*.test.js`), no se publican.
 tests/
+# La CI del repo no es parte del sitio.
+.github/
