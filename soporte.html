@@ -206,7 +206,7 @@
           <span class="step-badge step-badge--warn"><svg><use href="#i-shield"/></svg></span>
           <h2 class="card-h" id="sop-need2fa-title" tabindex="-1">Activá la verificación en dos pasos</h2>
           <p class="card-sub" id="sop-need2fa-text">El panel solo abre con el código que llega a tu correo. Prendela desde la app y volvé a entrar:</p>
-          <ol class="crumbs" aria-label="Dónde tocar en la app"><li>Más</li><li>Mi cuenta</li><li>Seguridad y 2FA</li><li>Verificación en dos pasos</li></ol>
+          <ol class="crumbs" aria-label="Dónde tocar en la app"><li>Más</li><li>Mi cuenta</li><li>Seguridad</li><li>Verificación en dos pasos</li></ol>
           <button type="button" class="go go--ghost" id="sop-need2fa-back">Volver a entrar</button>
         </section>
 
@@ -276,7 +276,7 @@
 
       <div class="side-note" id="rep-note" hidden>
         <svg aria-hidden="true"><use href="#i-clock"/></svg>
-        <p>Cada reporte se atiende en <strong>24 horas</strong>. Los de una misma cosa van juntos: resolver uno los cierra a todos.</p>
+        <p>Cada reporte se atiende en <strong>24 horas</strong>. Los de una misma cosa van juntos; las faltas y los avisos de «no disponible» se resuelven por separado.</p>
       </div>
 
       <div class="side-note" id="ver-note" hidden>
@@ -428,6 +428,11 @@
           <button type="button" class="ibtn" id="rep-refresh" aria-label="Actualizar los reportes"><svg aria-hidden="true"><use href="#i-refresh"/></svg></button>
         </span>
       </header>
+      <!-- Por motivo (decisión 84): «Ya no está disponible» no es una falta y se atiende distinto. -->
+      <label class="rep-filter" for="rep-reason-filter">
+        <span class="rep-filter-l">Motivo</span>
+        <select id="rep-reason-filter"><option value="">Todos los motivos</option></select>
+      </label>
       <p class="sr" id="rep-list-state" role="status"></p>
       <div class="list-scroll" id="rep-list-scroll">
         <ul class="sop-cases" id="rep-items"></ul>
@@ -464,6 +469,7 @@
           <div class="ver-actions-row">
             <p class="ver-actions-t" id="rep-actions-t"></p>
             <button type="button" class="go go--ghost go--sm" id="rep-dismiss-open"><svg aria-hidden="true"><use href="#i-check"/></svg><span class="go-t">Descartar</span></button>
+            <button type="button" class="go go--sm" id="rep-ask-open" hidden><svg aria-hidden="true"><use href="#i-msg"/></svg><span class="go-t">Preguntarle al dueño</span></button>
             <button type="button" class="go go--ghost go--sm go--ghost-danger" id="rep-suspend-open" hidden><svg aria-hidden="true"><use href="#i-lock"/></svg><span class="go-t">Suspender la cuenta</span></button>
             <button type="button" class="go go--sm go--danger" id="rep-hide-open"><svg aria-hidden="true"><use href="#i-eye-off"/></svg><span class="go-t">Ocultar</span></button>
           </div>
@@ -517,11 +523,30 @@
   <dialog class="dlg" id="rep-dismiss" aria-labelledby="rep-dismiss-h" aria-describedby="rep-dismiss-t">
     <span class="step-badge"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
     <h2 class="dlg-h" id="rep-dismiss-h">¿Descartar el reporte?</h2>
-    <p class="dlg-t" id="rep-dismiss-t">Se cierran todos los reportes de esto. A quien reportó le llega que lo revisamos y no encontramos que infrinja nuestras reglas; al autor no le llega nada.</p>
+    <p class="dlg-t" id="rep-dismiss-t">Se cierran los reportes de esto. Al autor no le llega nada.</p>
+    <p class="dlg-subh">Lo que les llega a quienes reportaron</p>
+    <ul class="dlg-list rep-notices" id="rep-dismiss-notices"></ul>
     <p class="form-error" id="rep-dismiss-error" role="alert" hidden></p>
     <div class="dlg-actions">
       <button type="button" class="go go--ghost go--sm" id="rep-dismiss-cancel">Cancelar</button>
       <button type="button" class="go go--sm" id="rep-dismiss-ok"><span class="go-spin" aria-hidden="true"></span><span class="go-t">Descartar</span></button>
+    </div>
+  </dialog>
+
+  <!-- Preguntarle al dueño si sigue disponible (decisión 86.1): no pausa ni toca las visitas. -->
+  <dialog class="dlg" id="rep-ask" aria-labelledby="rep-ask-h" aria-describedby="rep-ask-t">
+    <span class="step-badge"><svg aria-hidden="true"><use href="#i-msg"/></svg></span>
+    <h2 class="dlg-h" id="rep-ask-h">¿Preguntarle al dueño si sigue disponible?</h2>
+    <div class="dlg-t" id="rep-ask-t">
+      <p>Le llega un aviso y un correo con «Sigue disponible» y «Ya no está». El anuncio sigue en la búsqueda y las visitas no se tocan.</p>
+      <p>Si contesta «Ya no está», sale de la búsqueda y las visitas se cancelan con aviso. Si no contesta en 48 horas, sale de la búsqueda y las visitas confirmadas siguen en pie.</p>
+    </div>
+    <p class="dlg-subh">Lo que les llega a quienes avisaron</p>
+    <ul class="dlg-list rep-notices" id="rep-ask-notices"></ul>
+    <p class="form-error" id="rep-ask-error" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button type="button" class="go go--ghost go--sm" id="rep-ask-cancel">Cancelar</button>
+      <button type="button" class="go go--sm" id="rep-ask-ok"><span class="go-spin" aria-hidden="true"></span><span class="go-t">Preguntarle</span></button>
     </div>
   </dialog>
 
@@ -530,6 +555,8 @@
     <form id="rep-hide-form" novalidate>
       <h2 class="dlg-h" id="rep-hide-h">Ocultar</h2>
       <p class="dlg-t" id="rep-hide-t">Quien lo publicó lee el motivo en el aviso: escribilo para que entienda qué regla rompió.</p>
+      <p class="dlg-subh">Lo que les llega a quienes reportaron</p>
+      <ul class="dlg-list rep-notices" id="rep-hide-notices"></ul>
       <p class="ver-quick-h" id="rep-quick-h">Motivos frecuentes</p>
       <div class="ver-quick" id="rep-quick" role="group" aria-labelledby="rep-quick-h"></div>
       <label class="ver-reason-l" for="rep-reason">Motivo</label>
@@ -557,6 +584,8 @@
           <li>Le llegan el aviso y un correo con el motivo. La podés levantar después desde su tarjeta.</li>
         </ul>
       </div>
+      <p class="dlg-subh" id="rep-suspend-notices-h" hidden>Lo que les llega a quienes reportaron</p>
+      <ul class="dlg-list rep-notices" id="rep-suspend-notices" hidden></ul>
       <p class="ver-quick-h" id="sus-quick-h">Motivos frecuentes</p>
       <div class="ver-quick" id="sus-quick" role="group" aria-labelledby="sus-quick-h">
         <button type="button" class="chip">Pidió plata por fuera de ImHomi a varias personas.</button>

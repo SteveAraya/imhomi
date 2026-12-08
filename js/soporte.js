@@ -202,6 +202,13 @@
   // los orígenes. La API no dice cuánto falta: si no viene, se espera esto.
   const CODE_OTP_LIMIT = 'OTP_DEMASIADOS';
   const OTP_LIMIT_WAIT = 10 * 60;
+  // Quién cerró el caso (recorrido 11.6): soporte, la persona con «Ya está
+  // resuelto» en la app, o solo, respondido y sin respuesta en 7 días.
+  const CLOSED_BY = {
+    support: 'Lo cerró soporte',
+    person: 'Lo cerró la persona: ya estaba resuelto',
+    expired: 'Se cerró solo: la persona no contestó en 7 días',
+  };
   const OWN_CASE = 'Esta consulta es tuya: la contesta otra persona del equipo.';
   const needs2fa = (r) => r && r.status === 403 && r.code === CODE_NEEDS_2FA;
   const noRole = (r) => r && r.status === 403 && r.code === CODE_NO_ROLE;
@@ -209,7 +216,7 @@
     // Va el mensaje de la API tal cual. Si ya trae el camino en la app, los
     // pasos de la tarjeta sobran; si no lo trae, lo dicen ellos.
     $('#sop-need2fa-text').textContent = message || 'El panel solo abre con el código que llega a tu correo. Prendela desde la app y volvé a entrar:';
-    $('#sop-need2fa .crumbs').hidden = !!message && /Seguridad y 2FA/.test(message);
+    $('#sop-need2fa .crumbs').hidden = !!message && /Mi cuenta › Seguridad/.test(message);
     show('need2fa', $('#sop-need2fa-title'));
   }
   // La API dice lo mismo que el título ("Esta cuenta no tiene acceso al panel
@@ -975,7 +982,7 @@
       fact('i-cal', 'Abierta', [fmt(c.created_at), agoLong(c.created_at)]),
       fact('i-clock', 'Última actividad', [fmt(c.last_message_at)]),
     );
-    if (c.closed_at) meta.append(fact('i-archive', 'Cerrada', [fmt(c.closed_at)]));
+    if (c.closed_at) meta.append(fact('i-archive', 'Cerrada', [fmt(c.closed_at), CLOSED_BY[c.closed_by] || ''].filter(Boolean)));
     // Los correlationId de los pedidos que le fallaron a la app antes de
     // escribir: se buscan tal cual en el registro de la API (Railway).
     const ids = Array.isArray(c.recent_request_ids)
@@ -1131,7 +1138,9 @@
     $('#sop-closed').hidden = !(closed || own);
     $('#sop-closed').classList.toggle('is-own', own && !closed);
     $('#sop-closed-t').textContent = closed
-      ? (c.closed_at ? `Cerrado el ${fmt(c.closed_at)}: no recibe más mensajes.` : 'El caso está cerrado: no recibe más mensajes.')
+      ? (c.closed_at
+        ? `Cerrado el ${fmt(c.closed_at)}${CLOSED_BY[c.closed_by] ? ` (${CLOSED_BY[c.closed_by].toLowerCase()})` : ''}: no recibe más mensajes.`
+        : 'El caso está cerrado: no recibe más mensajes.')
       : (own ? OWN_CASE : '');
     if (!closed && !own && !keepScroll) {
       reply.value = drafts.get(c.id_support_case) || '';
@@ -2135,15 +2144,60 @@
     rating: { label: 'Calificación', icon: 'i-star', hide: 'Ocultar la calificación', what: 'la calificación' },
     rating_response: { label: 'Respuesta', icon: 'i-reply', hide: 'Ocultar la respuesta', what: 'la respuesta' },
   };
+  /**
+   * Los motivos (decisión 84), con los textos de la app. Cada cosa tiene los
+   * suyos (`REPORT_REASONS_BY_TARGET` en el servidor); acá, cómo se leen y el
+   * orden del filtro. «Ya no está disponible» va primero porque no es una
+   * falta: se atiende pausando el anuncio, no ocultándolo.
+   */
   const RREASON = {
+    unavailable: 'Ya no está disponible',
     scam: 'Estafa o plata por fuera',
-    harassment: 'Acoso o insultos',
-    inappropriate: 'Contenido inapropiado',
-    fake: 'Falso o engañoso',
+    not_real: 'Las fotos o los datos no son reales',
+    not_this_property: 'No es de esta propiedad',
+    personal_data: 'Muestra datos personales',
+    harassment: 'Acoso, amenazas o insultos',
+    spam: 'Spam o publicidad',
+    impersonation: 'Se hace pasar por otra persona',
+    offensive_photo: 'Foto de perfil ofensiva',
+    didnt_happen: 'No pasó (nunca hubo esa visita, contrato o convivencia)',
     discrimination: 'Discriminación',
+    inappropriate: 'Contenido sexual, violento u ofensivo',
     other: 'Otro motivo',
   };
-  const ROUTCOME = { dismissed: 'Descartado', content_hidden: 'Oculto', account_suspended: 'Cuenta suspendida' };
+  /** Los motivos que no son una falta de quien publicó. */
+  const RREASON_NOT_A_FAULT = new Set(['unavailable']);
+  const reasonTag = (r) => el('span', 'tagc ' + (RREASON_NOT_A_FAULT.has(r) ? 'tagc--reason-info' : 'tagc--reason'), RREASON[r] || r);
+  /** La etiqueta de un reporte, que sabe si es falta (decisión 86.3: «no disponible» después de «sigue disponible» lo es). */
+  const reportTag = (r) => r.fault === false || (r.fault == null && RREASON_NOT_A_FAULT.has(r.reason))
+    ? el('span', 'tagc tagc--reason-info', RREASON[r.reason] || r.reason)
+    : el('span', 'tagc tagc--reason', RREASON[r.reason] + (RREASON_NOT_A_FAULT.has(r.reason) ? ' · anuncio engañoso' : ''));
+  /**
+   * Lo que les llega a quienes reportaron con un resultado (flujos A2 y 16):
+   * el texto exacto que arma el servidor (`notices` de cada reporte), sin
+   * repetirlo. Así el panel no puede prometer otra cosa que lo que llega.
+   */
+  function paintNotices(list, outcome, which) {
+    const bodies = [...new Set((repCurrent.reports || []).filter(which)
+      .map((r) => (r.notices || {})[outcome]).filter(Boolean))];
+    list.replaceChildren(...bodies.map((b) => el('li', '', `«${b}»`)));
+    return bodies.length;
+  }
+  const ROUTCOME = {
+    dismissed: 'Descartado',
+    content_hidden: 'Oculto',
+    account_suspended: 'Cuenta suspendida',
+    owner_asked: 'Le preguntamos al dueño',
+    ad_unlisted: 'Cerrado solo: ya no está en la búsqueda',
+    target_gone: 'Ya no existía',
+  };
+  const RCHECK = {
+    pending: 'Esperando que conteste',
+    available: 'Dijo que sigue disponible',
+    unavailable: 'Dijo que ya no está',
+    unlisted: 'Salió de la búsqueda antes de contestar',
+    expired: 'No contestó: salió de la búsqueda',
+  };
   const RCONTEXT = {
     visit_host: 'Como quien mostró la visita',
     visit_guest: 'Como quien visitó',
@@ -2155,13 +2209,17 @@
   /** Los motivos rápidos al ocultar, según lo que se oculta. */
   const RQUICK = {
     message: ['Pide plata por fuera de ImHomi.', 'Tiene insultos o amenazas.', 'Muestra contenido sexual o violento.', 'Discrimina a una persona o a un grupo.'],
-    ad: ['Las fotos no son de la propiedad.', 'El anuncio es falso o engañoso.', 'Pide plata por fuera de ImHomi.', 'Discrimina a una persona o a un grupo.'],
+    ad: ['Las fotos no son de la propiedad.', 'Los datos del anuncio no son reales.', 'Pide plata por fuera de ImHomi.', 'Discrimina a una persona o a un grupo.'],
     ad_image: ['La foto no es de la propiedad.', 'Muestra contenido sexual o violento.', 'Muestra datos personales de otra persona.'],
     user: ['La foto de perfil es ofensiva.', 'La foto de perfil muestra contenido sexual o violento.', 'La foto de perfil es de otra persona.'],
     rating: ['Tiene insultos o amenazas.', 'Da datos personales de otra persona.', 'Discrimina a una persona o a un grupo.', 'No habla de la visita ni del acuerdo.'],
     rating_response: ['Tiene insultos o amenazas.', 'Da datos personales de otra persona.', 'Discrimina a una persona o a un grupo.'],
   };
   const RTITLES = { open: 'Abiertos', resolved: 'Resueltos' };
+  const VISIT_STATUS = {
+    pending: 'Pedida', confirmed: 'Confirmada', completed: 'Realizada', cancelled: 'Cancelada',
+    rejected: 'Rechazada', expired: 'Vencida', disputed: 'En duda',
+  };
   const REMPTY = {
     open: ['Nada para revisar', 'No hay reportes abiertos. Cuando alguien reporte algo, aparece acá y te llega un correo.'],
     resolved: ['Ninguno resuelto todavía', 'Los que resuelvas quedan acá, con qué se hizo, quién y cuándo.'],
@@ -2171,6 +2229,7 @@
   const CODE_REP_NOT_FOUND = 'REPORTE_NO_ENCONTRADO';
   const CODE_NOTHING = 'MODERACION_NADA_QUE_OCULTAR';
   const CODE_NO_UNDO = 'MODERACION_NO_SE_DESHACE';
+  const CODE_NO_ASK = 'REPORTE_NO_SE_PREGUNTA'; // decisión 86.1
   // Suspender (decisión 73).
   const CODE_ALREADY_SUSPENDED = 'YA_SUSPENDIDA';
   const CODE_NOT_SUSPENDED = 'NO_SUSPENDIDA';
@@ -2180,6 +2239,7 @@
   const PART_REP = 'Sos parte de este reporte: lo resuelve otra persona del equipo.';
 
   let repFilter = 'open';
+  let repReasonFilter = ''; // decisión 84: '' son todos
   let repItems = [];
   let repCursor = null;
   let repCurrent = null;
@@ -2196,6 +2256,7 @@
   const repDismissOpen = $('#rep-dismiss-open');
   const repSuspendOpen = $('#rep-suspend-open');
   const repRestore = $('#rep-restore');
+  const repAskOpen = $('#rep-ask-open');
 
   const typeOf = (g) => RTYPE[g.target_type] || { label: g.target_type, icon: 'i-flag', hide: 'Ocultar', what: 'lo reportado' };
   const nameOf = (p) => (p && p.name) || 'Cuenta eliminada';
@@ -2241,6 +2302,7 @@
     state.textContent = 'Cargando reportes…';
     const q = new URLSearchParams({ status: repFilter });
     if (repCursor) q.set('cursor', repCursor);
+    if (repReasonFilter) q.set('reason', repReasonFilter);
     const r = await call('GET', '/support/admin/reports?' + q);
     busy(more, false);
     if (!session) return 'ended';
@@ -2253,7 +2315,9 @@
     }
     repItems = repItems.concat((r.data && r.data.data) || []);
     repCursor = (r.data && r.data.next_cursor) || null;
-    if (repFilter === 'open' && !repCursor) { repCounts.open = { n: repItems.length, more: false }; paintRepCounts(); }
+    // El contador del menú es de todos los abiertos: con un motivo elegido,
+    // la lista es una parte y no lo pisa.
+    if (repFilter === 'open' && !repCursor && !repReasonFilter) { repCounts.open = { n: repItems.length, more: false }; paintRepCounts(); }
     renderRepList();
     return 'ok';
   }
@@ -2296,6 +2360,9 @@
 
   /** El resultado de un grupo resuelto, en pocas palabras. */
   function outcomeTag(g) {
+    if (g.outcome === 'owner_asked') return el('span', 'tagc tagc--paused', 'Le preguntamos al dueño');
+    if (g.outcome === 'ad_unlisted') return el('span', 'tagc tagc--dismissed', 'Cerrado solo');
+    if (g.outcome === 'target_gone') return el('span', 'tagc tagc--dismissed', 'Ya no existía');
     if (g.outcome === 'content_hidden' && g.restored_at) return el('span', 'tagc tagc--restored', 'Vuelto a mostrar');
     if (g.outcome === 'content_hidden') return el('span', 'tagc tagc--hidden', 'Oculto');
     if (g.outcome === 'account_suspended') return el('span', 'tagc tagc--suspended', 'Cuenta suspendida');
@@ -2330,7 +2397,7 @@
 
     const tags = el('span', 'item-tags');
     if (g.status === 'open') {
-      (g.reasons || []).forEach((r) => tags.append(el('span', 'tagc tagc--reason', RREASON[r] || r)));
+      (g.reasons || []).forEach((r) => tags.append(reasonTag(r)));
     } else {
       tags.append(outcomeTag(g));
       if (g.resolver) tags.append(el('span', 'tagc tagc--who', 'Resolvió ' + g.resolver.name));
@@ -2357,10 +2424,16 @@
     $('#rep-more').hidden = !repCursor;
     $('#rep-list-title').textContent = RTITLES[repFilter];
     $('#rep-list-n').textContent = repItems.length ? repItems.length + (repCursor ? '+' : '') : '';
+    const porMotivo = repReasonFilter ? ` por «${RREASON[repReasonFilter]}»` : '';
     $('#rep-list-state').textContent = repItems.length
-      ? `${repItems.length} ${repItems.length === 1 ? 'cosa reportada' : 'cosas reportadas'}, ${RTITLES[repFilter].toLowerCase()}`
+      ? `${repItems.length} ${repItems.length === 1 ? 'cosa reportada' : 'cosas reportadas'}${porMotivo}, ${RTITLES[repFilter].toLowerCase()}`
       : 'No hay reportes en este estado.';
-    if (!repItems.length) repListMessage('empty', REMPTY[repFilter][1], REMPTY[repFilter][0]);
+    if (!repItems.length) {
+      if (repReasonFilter) {
+        repListMessage('empty', 'Elegí «Todos los motivos» para ver el resto.',
+          `Ninguno ${repFilter === 'open' ? 'abierto' : 'resuelto'} por «${RREASON[repReasonFilter]}»`);
+      } else repListMessage('empty', REMPTY[repFilter][1], REMPTY[repFilter][0]);
+    }
   }
 
   function selectRepTab(tab) {
@@ -2383,6 +2456,21 @@
     selectRepTab(next);
   });
   $('#rep-more').addEventListener('click', () => loadRepList(false));
+
+  // El filtro por motivo (decisión 84). Las opciones salen de RREASON: una
+  // sola lista en el panel.
+  const repReasonSel = $('#rep-reason-filter');
+  Object.entries(RREASON).forEach(([code, label]) => {
+    const o = document.createElement('option');
+    o.value = code;
+    o.textContent = RREASON_NOT_A_FAULT.has(code) ? `${label} (no es una falta)` : label;
+    repReasonSel.append(o);
+  });
+  repReasonSel.addEventListener('change', () => {
+    repReasonFilter = repReasonSel.value;
+    $('#rep-list-scroll').scrollTop = 0;
+    loadRepList(true);
+  });
 
   const repRefreshBtn = $('#rep-refresh');
   async function refreshReports() {
@@ -2522,6 +2610,30 @@
         dl.append(row('Título', c.title), row('Estado', `${AD_STATUS[c.status] || c.status} · ${LISTING[c.listing_type] || c.listing_type || ''}`.replace(/ · $/, '')));
         sec.append(dl);
         if (c.moderation) sec.append(flag(`Ya está oculto: ${c.moderation.reason}`, 'hidden'));
+        if (c.pause_cause === 'availability_check') sec.append(flag('Fuera de la búsqueda: el dueño no contestó si sigue disponible.', 'warn'));
+        // Lo que dice si sigue vivo (flujos 7) y la pregunta al dueño (86.1).
+        if (c.alive) {
+          const v = c.alive;
+          const vivo = el('div', 'rep-alive');
+          const linea = (b, t) => { const p = el('p', ''); p.append(el('b', '', b), document.createTextNode(' ' + t)); vivo.append(p); };
+          linea(String(v.confirmed_visits), v.confirmed_visits === 1 ? 'visita confirmada por venir' : 'visitas confirmadas por venir');
+          linea(String(v.pending_visits), v.pending_visits === 1 ? 'visita pedida por venir' : 'visitas pedidas por venir');
+          if (v.last_owner_reply_at) linea('Contestó un chat', agoLong(v.last_owner_reply_at));
+          if (v.owner_last_active_at) linea('Abrió la app', agoLong(v.owner_last_active_at));
+          if (v.reactivated_at) linea('Lo volvió a publicar', agoLong(v.reactivated_at));
+          if (v.in_grace_period) linea('En preaviso:', 'su inquilino avisó que se va');
+          sec.append(vivo);
+        }
+        const av = g.availability;
+        if (av && av.owner_said_available_at) {
+          sec.append(flag(`El dueño dijo que sigue disponible ${agoLong(av.owner_said_available_at)}: un «no disponible» nuevo es un anuncio engañoso.`, 'warn'));
+        }
+        if (av && av.check) {
+          const ch = av.check;
+          sec.append(el('p', 'ver-sub', `Pregunta al dueño: ${RCHECK[ch.status] || ch.status}` +
+            (ch.status === 'pending' ? ` · vence el ${fmt(ch.expires_at)}` : '') +
+            (av.checks_last_90_days > 1 ? ` · ${av.checks_last_90_days} preguntas en 90 días` : '')));
+        }
         if (c.description) sec.append(el('p', 'rep-text', c.description));
         if (c.images && c.images.length) {
           sec.append(el('p', 'ver-subh', 'Fotos del anuncio'));
@@ -2561,6 +2673,14 @@
         const score = el('dd');
         score.append(stars(c.score));
         dl.append(row('Calificación', score), row('A quién', c.reviewed ? c.reviewed.name : '—', RCONTEXT[c.context] || c.context));
+        // De dónde sale (flujos 17): para juzgar «No pasó».
+        if (c.anchor) {
+          const an = c.anchor;
+          dl.append(an.kind === 'visit'
+            ? row('La visita', fmt(an.at), VISIT_STATUS[an.status] || an.status)
+            : row(an.kind === 'roommate' ? 'La convivencia' : 'El contrato',
+              `${an.start_date || '—'}${an.end_date ? ' a ' + an.end_date : ''}`, an.status));
+        }
         sec.append(dl);
         sec.append(c.comment ? el('p', 'rep-text rep-text--quote', c.comment) : el('p', 'ver-sub', 'No dejó comentario.'));
         if (c.moderated) sec.append(flag('Ya está oculta: no se lista ni suma al promedio.', 'hidden'));
@@ -2604,6 +2724,7 @@
     $('#rep-av').setAttribute('aria-hidden', 'true');
     const badge = $('#rep-status');
     badge.className = 'badge badge--' + (open ? 'open'
+      : g.outcome === 'owner_asked' ? 'paused'
       : g.outcome === 'account_suspended' ? 'suspended'
         : g.outcome === 'content_hidden' && !g.restored_at ? 'rejected' : 'resolved');
     badge.textContent = open ? 'Abierto' : (g.outcome === 'content_hidden' && g.restored_at ? 'Vuelto a mostrar' : ROUTCOME[g.outcome] || 'Resuelto');
@@ -2624,10 +2745,11 @@
       box.append(tm);
       wrap.append(box);
     } else {
-      const hidden = g.outcome !== 'dismissed';
+      const paused = g.outcome === 'owner_asked';
+      const hidden = g.outcome === 'content_hidden' || g.outcome === 'account_suspended';
       const suspended = g.outcome === 'account_suspended';
       const box = el('div', 'ver-banner ver-banner--' + (g.restored_at ? 'approved' : hidden ? 'rejected' : 'cancelled'));
-      box.append(icon(g.restored_at ? 'i-eye' : suspended ? 'i-lock' : hidden ? 'i-eye-off' : 'i-check'));
+      box.append(icon(g.restored_at ? 'i-eye' : suspended ? 'i-lock' : paused ? 'i-clock' : hidden ? 'i-eye-off' : 'i-check'));
       const col = el('div', 'ver-banner-col');
       const by = g.resolver ? ' por ' + g.resolver.name : '';
       const when = g.resolved_at ? ' el ' + fmt(g.resolved_at) : '';
@@ -2636,7 +2758,12 @@
         col.append(el('p', 'ver-banner-t', (suspended ? 'Motivo que leyó la persona: ' : 'Motivo que leyó el autor: ') + g.outcome_reason));
       }
       if (g.restored_at) col.append(el('p', 'ver-banner-t', 'Se volvió a mostrar el ' + fmt(g.restored_at) + '.'));
-      if (g.outcome === 'dismissed') col.append(el('p', 'ver-banner-t', 'A quien reportó le llegó que no infringe las reglas.'));
+      if (paused) {
+        col.append(el('p', 'ver-banner-t', 'Al dueño le llegó «¿Tu anuncio sigue disponible?», por aviso y por correo. A quien avisó le llega lo que conteste.'));
+      }
+      if (g.outcome === 'ad_unlisted') {
+        col.append(el('p', 'ver-banner-t', 'El anuncio salió de la búsqueda (lo pausó, lo alquiló o lo eliminó su dueño, o se ocultó) y el aviso se cerró solo.'));
+      }
       box.append(col);
       wrap.append(box);
     }
@@ -2653,12 +2780,21 @@
     (g.reports || []).forEach((r) => {
       const li = el('li', 'rep-r');
       const top = el('p', 'rep-r-top');
-      top.append(el('span', 'tagc tagc--reason', RREASON[r.reason] || r.reason),
+      top.append(reportTag(r),
         el('span', 'rep-r-who', nameOf(r.reporter)), timeEl(r.created_at, '', agoLong(r.created_at)));
       li.append(top);
+      li.append(reporterLine(r.reporter));
       if (r.details) li.append(el('p', 'rep-r-details', r.details));
+      // Lo que sumó después, reportando lo mismo de nuevo (decisión 86.5).
+      (r.additions || []).forEach((a) => li.append(el('p', 'rep-r-add', `Sumó ${agoLong(a.created_at)}: ${a.details}`)));
       li.append(el('p', 'rep-r-snap-h', 'Lo que había en ese momento'));
       li.append(el('p', 'rep-r-snap', r.snapshot));
+      // De un anuncio, las fotos, el precio y dónde, como estaban (flujos 10).
+      const sd = r.snapshot_data || {};
+      if (Array.isArray(sd.images) && sd.images.length) li.append(photoThumbs(sd.images, 'de ese momento'));
+      if (sd.cost != null) {
+        li.append(el('p', 'ver-sub', `${sd.currency === 'USD' ? 'US$' : '₡'}${Number(sd.cost).toLocaleString('es-CR')} al mes${sd.canton ? ' · ' + sd.canton : ''}`));
+      }
       ol.append(li);
     });
     list.append(ol);
@@ -2689,7 +2825,9 @@
       p.recent.forEach((h) => {
         const li = el('li', 'ver-hist-i');
         const top = el('p', 'ver-hist-top');
-        const st = h.outcome ? (h.outcome === 'dismissed' ? 'closed' : h.outcome === 'account_suspended' ? 'suspended' : 'rejected') : 'open';
+        const st = h.outcome ? (h.outcome === 'dismissed' ? 'closed' : h.outcome === 'account_suspended' ? 'suspended'
+          : h.outcome === 'owner_asked' ? 'paused'
+            : h.outcome === 'ad_unlisted' || h.outcome === 'target_gone' ? 'closed' : 'rejected') : 'open';
         top.append(el('span', 'item-st item-st--' + st, h.outcome ? ROUTCOME[h.outcome] : 'Abierto'),
           el('span', '', ` #${h.id_report} · ${(RTYPE[h.target_type] || {}).label || h.target_type} · `),
           timeEl(h.created_at, '', fmt(h.created_at)));
@@ -2703,6 +2841,33 @@
     scroll.replaceChildren(wrap);
     scroll.scrollTop = keep;
     paintRepActions();
+  }
+
+  /**
+   * Quien reportó, con lo que hace falta para pesarlo (decisión 86.2,
+   * seguridad H2): antigüedad, si está suspendida, sus reportes de los
+   * últimos 90 días y cuántos se descartaron, su relación con el anuncio y
+   * si publica en el mismo cantón.
+   */
+  function reporterLine(p) {
+    const line = el('p', 'rep-r-prof');
+    if (!p) return line;
+    const partes = [];
+    if (p.member_since) partes.push(el('span', '', 'En ImHomi desde ' + fmt(p.member_since)));
+    if (p.suspended) partes.push(el('span', 'is-warn', 'Cuenta suspendida'));
+    const desc = p.recent_dismissed ? `, ${p.recent_dismissed} descartados` : '';
+    partes.push(el('span', p.recent_dismissed > 2 ? 'is-warn' : '',
+      `${p.recent_reports} ${p.recent_reports === 1 ? 'reporte' : 'reportes'} en 90 días${desc}`));
+    if (p.relation) {
+      const rel = [p.relation.visit && 'pidió visita', p.relation.conversation && 'conversó', p.relation.agreement && 'tuvo un acuerdo']
+        .filter(Boolean);
+      partes.push(el('span', rel.length ? '' : 'is-warn', rel.length ? 'Con el anuncio: ' + rel.join(', ') : 'Sin relación con el anuncio'));
+    }
+    if (p.own_ads_same_canton) {
+      partes.push(el('span', 'is-warn', `Publica ${p.own_ads_same_canton} en el mismo cantón`));
+    }
+    partes.forEach((n, i) => { if (i) line.append(document.createTextNode(' · ')); line.append(n); });
+    return line;
   }
 
   /** Qué se puede hacer, según el estado y `actions` de la API. */
@@ -2720,12 +2885,23 @@
     repSuspendOpen.hidden = !a.can_suspend || !g.person || isMe(g.person.id_user);
     $('.go-t', repHideOpen).textContent = hideLabel(g);
     repHideOpen.hidden = !a.can_hide || noOwnPhoto;
-    const why = !a.can_hide ? (a.hide_blocked || 'Ya no hay nada que ocultar.')
+    // Decisión 86.1: «ya no está disponible» no se pausa, se le pregunta al
+    // dueño; y solo con las faltas juzgadas (seguridad H3).
+    repAskOpen.hidden = !a.can_ask;
+    const faltas = !!a.can_dismiss_faults;
+    const why = !faltas ? null : !a.can_hide ? (a.hide_blocked || 'Ya no hay nada que ocultar.')
       : noOwnPhoto ? 'No tiene una foto de perfil propia para quitar: si es por su conducta, descartalo.' : null;
-    $('#rep-actions-t').textContent = why
-      || (onlyPhoto(g)
-        ? 'Si la ocultás, el anuncio entero sale de la búsqueda con el motivo; la foto queda y se puede volver a mostrar.'
-        : `Si lo ocultás, a quien lo publicó le llega el motivo y a quien reportó, que tomamos medidas.`);
+    $('.go-t', repDismissOpen).textContent = faltas ? (a.target_gone ? 'Cerrar: ya no existe' : 'Descartar') : 'Descartar el aviso';
+    $('#rep-actions-t').textContent = faltas
+      ? (a.ask_blocked && !a.can_ask && a.can_dismiss_availability
+        ? a.ask_blocked
+        : why
+          || (onlyPhoto(g)
+            ? 'Si la ocultás, el anuncio entero sale de la búsqueda con el motivo; la foto queda y se puede volver a mostrar.'
+            : 'Si lo ocultás, a quien lo publicó le llega el motivo; a quien reportó, el aviso de abajo.'))
+      : a.can_ask
+        ? 'No es una falta: le preguntamos al dueño si sigue disponible. El anuncio sigue en la búsqueda y las visitas no se tocan.'
+        : (a.ask_blocked || 'Descartá el aviso.');
 
     const closed = $('#rep-closed');
     closed.hidden = open && !part;
@@ -2733,6 +2909,9 @@
     repRestore.hidden = open || !a.can_restore;
     $('#rep-closed-t').textContent = open && part ? PART_REP
       : g.outcome === 'dismissed' ? 'Descartado: no se ocultó nada.'
+        : g.outcome === 'owner_asked' ? 'Le preguntamos al dueño: lo que conteste le llega a quien avisó.'
+        : g.outcome === 'ad_unlisted' ? 'Se cerró solo: el anuncio ya no está en la búsqueda.'
+        : g.outcome === 'target_gone' ? 'Cerrado: lo reportado ya no existía.'
         : g.restored_at ? 'Se volvió a mostrar.'
           : a.can_restore ? 'Oculto. Si te equivocaste, lo podés volver a mostrar.'
             : (a.restore_blocked || 'Resuelto.');
@@ -2740,6 +2919,7 @@
 
   /* ---------- Descartar, ocultar y volver a mostrar ---------- */
   function repBusy(on) {
+    repAskOpen.disabled = on;
     repHideOpen.disabled = on;
     repDismissOpen.disabled = on;
     repSuspendOpen.disabled = on;
@@ -2762,7 +2942,7 @@
       if (mine()) { repCurrent._part = true; paintRepActions(); }
       return toast(r.message || PART_REP, true);
     }
-    if (r.code === CODE_NOTHING || r.code === CODE_NO_UNDO) {
+    if (r.code === CODE_NOTHING || r.code === CODE_NO_UNDO || r.code === CODE_NO_ASK) {
       toast(r.message || 'No se pudo: ya cambió. Te mostramos cómo está.', true);
       if (mine()) await refreshRep();
       return;
@@ -2795,8 +2975,19 @@
   const dismissOk = $('#rep-dismiss-ok');
   repDismissOpen.addEventListener('click', () => {
     if (!repCurrent || repDismissOpen.disabled) return;
-    const n = repCurrent.reports_count;
-    $('#rep-dismiss-h').textContent = n === 1 ? '¿Descartar el reporte?' : `¿Descartar los ${n} reportes?`;
+    // Descarta las faltas si hay; si no, el aviso de disponibilidad. La otra
+    // clase sigue en la cola (decisión 86).
+    const a = repCurrent.actions || {};
+    const faltas = !!a.can_dismiss_faults;
+    const estos = (repCurrent.reports || []).filter((r) => !!r.fault === faltas);
+    const n = estos.length;
+    $('#rep-dismiss-h').textContent = faltas && a.target_gone ? '¿Cerrarlo? Ya no existe'
+      : n === 1 ? '¿Descartar el reporte?' : `¿Descartar los ${n} reportes?`;
+    $('#rep-dismiss-t').textContent = faltas
+      ? `Se cierran los reportes de faltas de esto${(repCurrent.reports || []).some((r) => !r.fault) ? '; el aviso de disponibilidad sigue en la cola' : ''}. Al autor no le llega nada.`
+      : 'Se cierra el aviso de que no está disponible, sin preguntarle al dueño. Al dueño no le llega nada.';
+    paintNotices($('#rep-dismiss-notices'), faltas && a.target_gone ? 'target_gone' : 'dismissed', (r) => !!r.fault === faltas);
+    dismissDlg.dataset.scope = faltas ? 'faults' : 'availability';
     setError($('#rep-dismiss-error'), '');
     dismissDlg.showModal();
     dismissOk.focus();
@@ -2808,13 +2999,39 @@
     busy(dismissOk, true, 'Descartando…');
     $('#rep-dismiss-cancel').disabled = true;
     repBusy(true);
-    const r = await call('POST', `/support/admin/reports/${id}/resolve`, { outcome: 'dismissed' });
+    const r = await call('POST', `/support/admin/reports/${id}/resolve`, { outcome: 'dismissed', scope: dismissDlg.dataset.scope });
     busy(dismissOk, false, 'Descartar');
     $('#rep-dismiss-cancel').disabled = false;
     repBusy(false);
     dismissDlg.close();
     if (!r.ok) return repFailed(r, id);
     repDone(r.data, 'Descartado: a quien reportó le avisamos que lo revisamos.');
+  });
+
+  // Preguntarle al dueño si sigue disponible (decisión 86.1), con su confirmación.
+  const askDlg = $('#rep-ask');
+  const askOk = $('#rep-ask-ok');
+  repAskOpen.addEventListener('click', () => {
+    if (!repCurrent || repAskOpen.disabled) return;
+    setError($('#rep-ask-error'), '');
+    paintNotices($('#rep-ask-notices'), 'owner_asked', (r) => !r.fault);
+    askDlg.showModal();
+    askOk.focus();
+  });
+  $('#rep-ask-cancel').addEventListener('click', () => askDlg.close());
+  askOk.addEventListener('click', async () => {
+    if (!repCurrent || askOk.disabled) return;
+    const id = repCurrent.id_report;
+    busy(askOk, true, 'Preguntando…');
+    $('#rep-ask-cancel').disabled = true;
+    repBusy(true);
+    const r = await call('POST', `/support/admin/reports/${id}/resolve`, { outcome: 'owner_asked' });
+    busy(askOk, false, 'Preguntarle');
+    $('#rep-ask-cancel').disabled = false;
+    repBusy(false);
+    askDlg.close();
+    if (!r.ok) return repFailed(r, id);
+    repDone(r.data, 'Listo: le preguntamos al dueño. El anuncio sigue en la búsqueda hasta que conteste.');
   });
 
   // Ocultar, con el motivo.
@@ -2855,6 +3072,7 @@
     repReason.value = repDrafts.get(g.id_report) || '';
     paintRepReason();
     setError(hideErr, '');
+    paintNotices($('#rep-hide-notices'), 'content_hidden', (r) => !!r.fault);
     hideDlg.showModal();
     repReason.focus();
   });
@@ -2990,6 +3208,10 @@
     susReason.value = susDrafts.get(person.id_user) || '';
     susSure.checked = false;
     setError(susErr, '');
+    // Resolviendo un reporte: lo que les llega a quienes lo hicieron.
+    const conAvisos = kind === 'report' && paintNotices($('#rep-suspend-notices'), 'account_suspended', (r) => !!r.fault) > 0;
+    $('#rep-suspend-notices').hidden = !conAvisos;
+    $('#rep-suspend-notices-h').hidden = !conAvisos;
     paintSus();
     susDlg.showModal();
     susReason.focus();

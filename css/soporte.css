@@ -731,6 +731,28 @@ body.sop:not(.is-auth) .orb{animation:none}
 .tagc--hidden{color:var(--danger);background:rgba(255,123,123,.12)}
 .tagc--dismissed{color:var(--muted)}
 .tagc--restored{color:var(--green);background:rgba(46,204,113,.12)}
+/* «Ya no está disponible» (decisión 84): no es una falta. Neutro, no ámbar,
+   para que se distinga de un vistazo de lo que hay que juzgar. */
+.tagc--reason-info{color:var(--teal-l);background:rgba(78,205,196,.1)}
+.tagc--paused{color:var(--teal-l);background:rgba(78,205,196,.1)}
+.badge--paused{color:var(--teal-l);background:rgba(78,205,196,.1)}
+.item-st--paused{color:var(--teal-l);background:rgba(78,205,196,.1)}
+/* El filtro por motivo, debajo del título de la lista. */
+.rep-filter{display:flex;align-items:center;gap:8px;margin:0 12px 8px 22px;color:var(--muted);font-size:.78rem;font-weight:600}
+.rep-filter-l{flex:none;letter-spacing:.04em}
+.rep-filter select{flex:1;min-width:0;padding:7px 10px;border-radius:10px;border:1px solid var(--field-b);background:var(--field);color:var(--ink);font:inherit;font-weight:500;font-size:.86rem;cursor:pointer}
+.rep-filter select:focus-visible{outline:2px solid var(--teal-l);outline-offset:2px}
+.rep-filter select option{background:var(--bg);color:var(--ink)}
+.dlg-t p + p{margin-top:8px}
+/* Lo que les va a llegar a quienes reportaron (flujos A2): el texto exacto. */
+.dlg-subh{margin:14px 0 0;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.rep-notices li{color:var(--ink-2);font-size:.86rem;font-style:italic}
+/* Quien reportó (decisión 86.2) y lo que sumó después (86.5). */
+.rep-r-prof{margin-top:6px;color:var(--muted);font-size:.8rem;line-height:1.5}
+.rep-r-prof .is-warn{color:var(--amber);font-weight:600}
+.rep-r-add{margin-top:6px;padding-left:10px;border-left:2px solid var(--line-2);color:var(--ink-2);font-size:.88rem}
+.rep-alive{margin-top:12px;display:grid;gap:4px;color:var(--ink-2);font-size:.86rem}
+.rep-alive b{color:var(--ink)}
 .item-st--resolved{color:var(--muted)}
 .badge--resolved{color:var(--muted);background:rgba(255,255,255,.06)}
 
