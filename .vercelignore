@@ -1,0 +1,2 @@
+# Las pruebas de la web corren en la compu (`node --test tests/*.test.js`), no se publican.
+tests/

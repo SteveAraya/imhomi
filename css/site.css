@@ -189,6 +189,22 @@ svg{display:block}
 .legal .notice span{display:block}
 
 /* =====================================================================
+   Una invitación (invitacion.html, servida en /i/<código>)
+   Usa la hoja de las páginas legales; esto es el código y copiarlo.
+   ===================================================================== */
+.invitacion .badges{margin:6px 0 8px}
+/* La instrucción: el cuerpo de la página, no la fecha de un documento (M9). */
+.legal .inv-lead{margin:18px 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line);font-size:1.05rem;color:var(--ink-2)}
+/* Las insignias de la página de la invitación no son enlaces («Pronto»): sin
+   el borde turquesa de algo que se toca (B10). */
+.invitacion .badge:hover{border-color:var(--line-2)}
+.inv-code-box{margin:-12px 0 32px}
+.legal .inv-code{margin:0;padding:22px 12px;border-radius:18px;text-align:center;font-size:clamp(2rem,9vw,2.6rem);line-height:1.2;font-weight:800;letter-spacing:.18em;color:var(--teal-l);background:rgba(42,157,143,.1);border:1.5px solid rgba(42,157,143,.35);font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all}
+.inv-copy{width:100%;margin-top:12px}
+@media (min-width:560px){.inv-copy{width:auto}}
+.legal .inv-copy-msg{min-height:1.5em;margin:10px 0 0;font-size:.92rem;color:var(--muted)}
+
+/* =====================================================================
    Elegir una contraseña nueva (reset-password.html)
    Usa lo de la página de deshacer; esto es el formulario.
    ===================================================================== */
@@ -224,3 +240,15 @@ svg{display:block}
 .baja-sure{align-items:flex-start;margin-top:4px}
 .baja-sure input{margin-top:2px;flex:none}
 @media (max-width:560px){.baja{padding:18px 16px;border-radius:18px}}
+
+/* ---------- Insignias de las tiendas ----------
+   Las del inicio (#descargar) y las de la página de una invitación
+   (/i/<código>). Una sola versión: mientras no estén las tiendas, las dos
+   dicen «Pronto» y no son enlaces. */
+.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.badge{position:relative;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border-radius:18px;background:#05141a;border:1px solid var(--line-2);transition:transform .35s var(--ease),border-color .3s}
+.badge:hover{border-color:rgba(78,205,196,.5)}
+.badge svg{width:24px;height:24px;fill:#fff}
+.badge small{display:block;font-size:.66rem;color:var(--muted)}
+.badge b{font-size:1rem}
+.soon{position:absolute;top:-9px;right:-9px;padding:3px 9px;border-radius:999px;background:#C4502F;color:#fff;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}

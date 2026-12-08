@@ -839,13 +839,8 @@
 .cta-box h2{font-size:clamp(2.2rem,5vw,4rem);line-height:1;letter-spacing:-.045em;font-weight:800}
 .cta-box h2 .serif{color:var(--gold)}
 .cta-box p{color:var(--ink-2);margin-top:18px;max-width:440px}
-.badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.badge{position:relative;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border-radius:18px;background:#05141a;border:1px solid var(--line-2);transition:transform .35s var(--ease),border-color .3s}
-.badge:hover{border-color:rgba(78,205,196,.5)}
-.badge svg{width:24px;height:24px;fill:#fff}
-.badge small{display:block;font-size:.66rem;color:var(--muted)}
-.badge b{font-size:1rem}
-.soon{position:absolute;top:-9px;right:-9px;padding:3px 9px;border-radius:999px;background:#C4502F;color:#fff;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+/* Las insignias de las tiendas (.badges, .badge, .soon) viven en site.css:
+   las usan el inicio y la página de una invitación (/i/<código>). */
 .mail{margin-top:24px;font-size:.92rem;color:var(--muted)}
 .mail a{display:inline-block;padding:11px 0;margin:-11px 0;color:var(--teal-l);font-weight:700;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px)/0 1.5px no-repeat;transition:background-size .4s var(--ease)}
 .mail a:hover,.mail a:focus-visible{background-size:100% 1.5px}

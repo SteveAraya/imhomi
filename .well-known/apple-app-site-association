@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["396FCG4W2Q.com.imhomi.app"],
+        "components": [
+          { "/": "/i/*", "comment": "Invitaciones: imhomi.com/i/<código> abre la app en «Invitación» (decisión 81.6). Nada más del sitio." }
+        ],
+        "appID": "396FCG4W2Q.com.imhomi.app",
+        "paths": ["/i/*"]
+      }
+    ]
+  }
+}

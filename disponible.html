@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Tu anuncio sigue disponible? — ImHomi</title>
+  <meta name="description" content="Contanos si tu anuncio de ImHomi sigue disponible.">
+  <!-- Es una página para quien llega desde su correo: no va en buscadores ni en el sitemap. -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- El enlace lleva un token: que no viaje a ningún otro sitio. -->
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0F2329">
+  <!-- Las tipografías se sirven desde el sitio (css/fonts.css): ninguna visita le manda la IP a otro. -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<!-- data-api: la API a la que esta página le manda la respuesta. Es la
+     misma que usa la app. El origen de esta web tiene que estar en
+     CORS_ORIGINS del backend. -->
+<body class="legal-page" data-api="https://imhomibackend-production.up.railway.app/api">
+
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="hdr hdr--solid" id="hdr">
+    <a href="./" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+    <nav class="nav" id="nav" aria-label="Secciones">
+      <span class="nav-ind" aria-hidden="true"></span>
+      <a href="./">Inicio</a>
+      <a href="privacy.html">Privacidad</a>
+      <a href="terms.html">Términos</a>
+    </nav>
+    <a href="./#descargar" class="btn btn--coral btn--sm">Bajar la app</a>
+  </header>
+
+  <main id="main" class="legal">
+    <div class="legal-in">
+      <span class="eyebrow">Tu anuncio</span>
+      <h1>¿Sigue <span class="serif">disponible</span>?</h1>
+      <p class="date">Llegaste acá desde el correo que te mandamos porque alguien avisó que tu anuncio ya no está disponible.</p>
+
+      <!-- Una sola de estas secciones está a la vista. La elige js/disponible.js.
+           No se contesta al abrir la página: hay programas de correo que abren
+           los enlaces solos para revisarlos. Lo hace la persona, con el botón. -->
+
+      <noscript>
+        <div class="notice">
+          <strong>Hace falta JavaScript</strong>
+          Esta página necesita JavaScript para mandar tu respuesta. Activalo y volvé a abrir el enlace, o contestá desde el anuncio en la app.
+        </div>
+      </noscript>
+
+      <section id="disp-ask" class="revert" hidden>
+        <p id="disp-ask-text"></p>
+        <div class="revert-actions" id="disp-yes-box">
+          <button type="button" class="btn btn--coral" id="disp-yes">Sigue disponible</button>
+        </div>
+        <div id="disp-no-box">
+          <p>Si ya no está, contanos qué pasó. Sale de la búsqueda y les avisamos a quienes tenían visita.</p>
+          <div class="revert-actions">
+            <button type="button" class="btn btn--coral" id="disp-rented">Se alquiló</button>
+            <button type="button" class="btn btn--glass" id="disp-paused">Pausarlo por ahora</button>
+          </div>
+        </div>
+        <p><a href="#" id="disp-switch"></a></p>
+        <p class="revert-msg" id="disp-error" role="alert" hidden></p>
+      </section>
+
+      <section id="disp-done" class="revert" hidden>
+        <div class="revert-ok" role="status">
+          <h2 id="disp-done-title" tabindex="-1">Listo</h2>
+          <p id="disp-done-text"></p>
+        </div>
+        <p>Podés ver y cambiar tu anuncio en la app, en <strong>Más › Mis anuncios</strong>.</p>
+      </section>
+
+      <section id="disp-invalid" class="revert" hidden>
+        <div class="notice" role="status">
+          <strong id="disp-invalid-title" tabindex="-1">Este enlace ya no sirve</strong>
+          <span id="disp-invalid-text">Ya contestaste, o la pregunta se cerró.</span>
+        </div>
+        <p>Abrí tu anuncio en la app de ImHomi, en <strong>Más › Mis anuncios</strong>, para ver cómo está.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <a href="./" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+        <nav aria-label="Pie de página">
+          <a href="./#diferencia">La diferencia</a><a href="./#capacidades">Qué podés hacer</a><a href="./#solo-aca">Solo acá</a><a href="./#confianza">Confianza</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
+        </nav>
+      </div>
+      <div class="giant giant--full" aria-hidden="true"><span class="g-out">ImHom<span>i</span></span><span class="g-fill">ImHom<span>i</span></span></div>
+      <div class="foot-bot"><span>© 2026 ImHomi. Hecho en Costa Rica.</span><a href="https://www.dimonkey.com" target="_blank" rel="noopener">Un producto de <span class="dm">DiMonkey</span></a></div>
+    </div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/paso.js"></script>
+  <script src="js/disponible.js"></script>
+</body>
+</html>

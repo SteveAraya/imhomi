@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Te invitaron a ImHomi</title>
+  <meta name="description" content="Abrí la invitación con la app de ImHomi para llevar juntos el alquiler: el contrato, las averías y el depósito.">
+  <!-- La página de cada enlace de invitación (imhomi.com/i/<código>, decisión
+       81.6). Una por código: no va en buscadores ni en el sitemap. -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- El enlace lleva el código: que no viaje a ningún otro sitio. -->
+  <meta name="referrer" content="no-referrer">
+  <!-- La vista previa del enlace en WhatsApp, Mensajes o el correo: la marca,
+       nunca quién invita ni qué propiedad (el enlace no dice nada de nadie). -->
+  <meta property="og:title" content="Te invitaron a ImHomi">
+  <meta property="og:description" content="Abrí la invitación con la app de ImHomi para llevar juntos el alquiler: el contrato, las averías y el depósito.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CR">
+  <meta property="og:site_name" content="ImHomi">
+  <meta property="og:image" content="https://www.imhomi.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ImHomi — todo lo que pasa en un alquiler, en una sola app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Te invitaron a ImHomi">
+  <meta name="twitter:description" content="Abrí la invitación con la app de ImHomi para llevar juntos el alquiler.">
+  <meta name="twitter:image" content="https://www.imhomi.com/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#0F2329">
+  <!-- Todo con el camino desde la raíz: la página se sirve en /i/<código>, y
+       un "css/site.css" relativo se buscaba en /i/css/site.css. -->
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/fonts.css">
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="legal-page">
+
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="hdr hdr--solid" id="hdr">
+    <a href="/" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+    <!-- A las tiendas de esta misma página (M10): al inicio del sitio, la
+         persona dejaba la página donde estaba su código. -->
+    <a href="#bajar" class="btn btn--coral btn--sm">Bajar la app</a>
+  </header>
+
+  <main id="main" class="legal invitacion">
+    <div class="legal-in">
+      <span class="eyebrow">Invitación</span>
+      <h1>Te invitaron a <span class="serif">ImHomi</span></h1>
+
+      <!-- Lo que se ve siempre, también sin JavaScript: cómo seguir. El
+           código lo lee js/invitacion.js de la dirección; sin JavaScript,
+           está en el mensaje que llegó con el enlace. -->
+      <!-- Lo que hay que hacer, con el peso del cuerpo y no con el de la
+           fecha de un documento (M9). -->
+      <p class="inv-lead" id="inv-lead">Para aceptar la invitación necesitás la app. Bajala, abrila y tocá de nuevo el enlace que te mandaron. O poné el código de seis números que vino en el mensaje en <strong>Más › Mi cuenta › Tengo un código de invitación</strong>.</p>
+
+      <!-- Con un código válido en la dirección: el código, para copiarlo. -->
+      <section id="inv-code" class="inv-code-box" hidden aria-labelledby="inv-code-title">
+        <h2 id="inv-code-title" class="sr">Tu código</h2>
+        <!-- El código a la vista, oculto al lector; para el lector, los
+             dígitos uno por uno (B10: un aria-label sobre un <p> no se lee). -->
+        <p class="inv-code" id="inv-code-value" aria-hidden="true"></p>
+        <span class="sr" id="inv-code-sr"></span>
+        <button type="button" class="btn btn--glass inv-copy" id="inv-copy">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg>
+          <span id="inv-copy-label">Copiar código</span>
+        </button>
+        <p class="inv-copy-msg" id="inv-copy-msg" role="status"></p>
+      </section>
+
+      <!-- La dirección no trae seis dígitos: se dice, con la salida. -->
+      <div class="notice" id="inv-invalid" role="status" hidden>
+        <strong>Este enlace no trae un código que sirva</strong>
+        <span>Pedile a quien te invitó que te lo mande de nuevo. Si tenés el código, ponelo en la app, en <b>Más › Mi cuenta › Tengo un código de invitación</b>.</span>
+      </div>
+
+      <h2 id="bajar">Bajá la app</h2>
+      <!-- Las mismas insignias que el inicio (#descargar): mientras las
+           tiendas no estén, dicen «Pronto» y no son enlaces. -->
+      <div class="badges">
+        <span class="badge"><span class="soon">Pronto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.29-.88-2.31-3.5zM14.9 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.97-.49 2.58-1.21z"/></svg><span><small>Descargalo en</small><b>App Store</b></span></span>
+        <span class="badge"><span class="soon">Pronto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1zm12.6 6.3L13.1 11l-9-9c.2-.1.5-.1.7 0l11.4 6.5zM17.9 9.6l2.4 1.4c.7.4.7 1.6 0 2l-2.4 1.4-2.7-2.4 2.7-2.4zM13.1 13l3.1 2.5-11.4 6.5c-.2.1-.5.1-.7 0l9-9z"/></svg><span><small>Disponible en</small><b>Google Play</b></span></span>
+      </div>
+
+      <h2>Qué es esto</h2>
+      <!-- Sin JavaScript, cierto para los tres roles; con JavaScript, el del
+           enlace (`#<clave>.c` es una convivencia: js/invitacion.js). -->
+      <p id="inv-que">Alguien con quien alquilás o vas a convivir te invitó a ImHomi para llevar juntos el alquiler o la convivencia: el contrato o los términos, las averías, los gastos y el depósito. Quién te invitó y de qué lugar se trata lo ves en la app, con tu cuenta.</p>
+      <p>El código sirve una sola vez y vence en pocos días. Si venció, pedile otro a quien te invitó. ¿Dudas? Escribinos a <a href="mailto:hola@imhomi.com">hola@imhomi.com</a>.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-top">
+        <a href="/" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+        <nav aria-label="Pie de página">
+          <a href="/#diferencia">La diferencia</a><a href="/#capacidades">Qué podés hacer</a><a href="/#solo-aca">Solo acá</a><a href="/#confianza">Confianza</a><a href="/privacy.html">Privacidad</a><a href="/terms.html">Términos</a><a href="/eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
+        </nav>
+      </div>
+      <div class="giant giant--full" aria-hidden="true"><span class="g-out">ImHom<span>i</span></span><span class="g-fill">ImHom<span>i</span></span></div>
+      <div class="foot-bot"><span>© 2026 ImHomi. Hecho en Costa Rica.</span><a href="https://www.dimonkey.com" target="_blank" rel="noopener">Un producto de <span class="dm">DiMonkey</span></a></div>
+    </div>
+  </footer>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/invitacion.js"></script>
+</body>
+</html>
