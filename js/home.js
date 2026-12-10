@@ -121,23 +121,26 @@
   // Quieto: cada pantalla aparece resuelta y la barra del paso queda llena.
   const setStill = (on) => { phone.classList.toggle('still', on); stepsEl.classList.toggle('still', on); };
 
-  function countTo(el, from, to, ms) {
-    const fmt = v => '₡' + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  function countTo(el, from, to, ms, pre = '₡') {
+    const fmt = v => pre + String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
     if (instant()) { el.textContent = fmt(to); return; }
     const t0 = performance.now();
     const tick = (t) => { const p = clamp((t - t0) / ms); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
     requestAnimationFrame(tick);
   }
-  // La liquidación como en la app: propuesta del propietario → contrapropuesta → aceptada.
+  // La liquidación como en la app: te toca responder → contrapropuesta en su hoja →
+  // esperando a la propietaria → aceptada. Las clases dicen qué se ve (s0, s1, s2 en home.css).
   const playSettle = () => {
     negTimers.forEach(clearTimeout); negTimers = [];
-    const sv = $('#svSettle'), pill = $('#sPill'), ded = $('#sDed'), ret = $('#sRet');
-    const setPill = (t, c) => { pill.textContent = t; pill.style.setProperty('--c', c); };
-    sv.classList.remove('st1', 'st2');
-    setPill('Pendiente de aprobación del inquilino', '#58A6FF'); ded.textContent = '₡30.000'; ret.textContent = '₡210.000';
-    const at = (fn, ms) => instant() ? fn() : negTimers.push(setTimeout(fn, ms));
-    at(() => { sv.classList.add('st1'); setPill('Contra-propuesta enviada', '#D29922'); countTo(ded, 30000, 12000, 900); countTo(ret, 210000, 228000, 900); }, 2500);
-    at(() => { sv.classList.add('st2'); setPill('Aceptada', '#3FB950'); }, 4900);
+    const sv = $('#svSettle'), mine = $('#sMine'), ret = $('#sRet');
+    sv.classList.remove('hoja', 'st1', 'st2');
+    mine.textContent = '₡ 30.000'; ret.textContent = '₡210.000';
+    if (instant()) { sv.classList.add('st1', 'st2'); return; }
+    const at = (fn, ms) => negTimers.push(setTimeout(fn, ms));
+    at(() => sv.classList.add('hoja'), 1750);
+    at(() => { countTo(mine, 30000, 12000, 900, '₡ '); countTo(ret, 210000, 228000, 900); }, 2400);
+    at(() => { sv.classList.remove('hoja'); sv.classList.add('st1'); }, 4200);
+    at(() => sv.classList.add('st2'), 6000);
   };
   const show = (n) => {
     const prev = scrs.findIndex(s => s.classList.contains('on'));
