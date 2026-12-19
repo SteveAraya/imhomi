@@ -15,10 +15,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#0F2329">
-  <!-- Las tipografías se sirven desde el sitio (css/fonts.css): ninguna visita le manda la IP a otro. -->
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/site.css">
+  <!-- Las tipografías se sirven desde el sitio (css/site.css): ninguna visita le manda la IP a otro. -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2?v=c940764593" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=6dd9afd1a2">
 </head>
 <!-- data-api: la API a la que esta página le pide deshacer el cambio. Es la
      misma que usa la app. El origen de esta web tiene que estar en
@@ -28,14 +27,16 @@
   <a class="skip" href="#main">Saltar al contenido</a>
 
   <header class="hdr hdr--solid" id="hdr">
-    <a href="./" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+    <a href="./" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
     <nav class="nav" id="nav" aria-label="Secciones">
       <span class="nav-ind" aria-hidden="true"></span>
       <a href="./">Inicio</a>
       <a href="privacy.html">Privacidad</a>
       <a href="terms.html">Términos</a>
     </nav>
-    <a href="./#descargar" class="btn btn--coral btn--sm">Bajar la app</a>
+    <!-- Sin «Quiero probarla»: quien llega a esta página ya tiene cuenta (viene
+         de un correo de ImHomi o de la app), y el coral de la cabecera competía
+         con la única acción de la página (auditoría web B2). -->
   </header>
 
   <main id="main" class="legal">
@@ -76,7 +77,7 @@
         <h2>Qué sigue</h2>
         <ul>
           <li>Abrí la app de ImHomi.</li>
-          <li>En la pantalla de ingreso tocá <strong>"¿Olvidaste tu contraseña?"</strong> y escribí tu correo.</li>
+          <li>En la pantalla de ingreso tocá <strong>«¿Olvidaste tu contraseña?»</strong> y escribí tu correo.</li>
           <li>Te llega un código a ese correo: con él elegís una contraseña nueva y entrás.</li>
         </ul>
         <p>Para dejar la cuenta más protegida, activá la verificación en dos pasos en la app, en <strong>Más › Mi cuenta › Seguridad</strong>.</p>
@@ -95,7 +96,7 @@
   <footer class="foot">
     <div class="wrap">
       <div class="foot-top">
-        <a href="./" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+        <a href="./" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
         <nav aria-label="Pie de página">
           <a href="./#diferencia">La diferencia</a><a href="./#capacidades">Qué podés hacer</a><a href="./#solo-aca">Solo acá</a><a href="./#confianza">Confianza</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
         </nav>
@@ -105,8 +106,8 @@
     </div>
   </footer>
 
-  <script src="js/site.js"></script>
-  <script src="js/paso.js"></script>
-  <script src="js/revert-email.js"></script>
+  <script src="js/site.js?v=3377a180a2"></script>
+  <script src="js/paso.js?v=e916241cf6"></script>
+  <script src="js/revert-email.js?v=957201e4dc"></script>
 </body>
 </html>

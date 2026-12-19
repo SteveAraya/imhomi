@@ -14,11 +14,10 @@
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#0F2329">
-  <!-- Las tipografías se sirven desde el sitio (css/fonts.css): ninguna visita le manda la IP a otro. -->
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/soporte.css">
+  <!-- Las tipografías se sirven desde el sitio (css/site.css): ninguna visita le manda la IP a otro. -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2?v=c940764593" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=6dd9afd1a2">
+  <link rel="stylesheet" href="css/soporte.css?v=0429909eb7">
 </head>
 <!-- data-api: la misma API que usa la app. El origen de esta web tiene que
      estar en CORS_ORIGINS del backend. Solo entran cuentas con
@@ -63,7 +62,6 @@
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
     <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61M14.12 14.12a3 3 0 1 1-4.24-4.24M2 2l20 20"/></symbol>
-    <symbol id="i-caps" viewBox="0 0 24 24"><path d="M9 18v-6H5l7-7 7 7h-4v6z"/><path d="M9 21h6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
     <symbol id="i-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
@@ -645,7 +643,7 @@
     <div class="dlg-actions"><button type="button" class="go go--sm" id="sop-keys-close">Entendido</button></div>
   </dialog>
 
-  <script src="js/paso.js"></script>
-  <script src="js/soporte.js"></script>
+  <script src="js/paso.js?v=e916241cf6"></script>
+  <script src="js/soporte.js?v=63a445a4ea"></script>
 </body>
 </html>

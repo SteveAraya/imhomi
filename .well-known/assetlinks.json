@@ -4,7 +4,10 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.imhomi.app",
-      "sha256_cert_fingerprints": []
+      "sha256_cert_fingerprints": [
+        "28:C1:1C:FD:17:24:2B:C6:6E:48:37:8E:5A:5D:61:AE:7D:C7:C8:39:A4:0B:F0:E6:BC:F8:61:3C:73:80:6C:01",
+        "DC:11:06:5D:7F:56:80:50:03:13:60:FD:55:B2:10:93:FF:AD:29:5A:10:D2:3B:D6:66:53:36:1A:CA:74:64:9A"
+      ]
     }
   }
 ]

@@ -30,7 +30,7 @@ CRUDAS = CAPTURAS / "crudas"
 
 W, H = 1080, 1920
 PAD = 72                     # margen lateral del título
-BAR = 8                      # franja de marca al pie, como en og-image y la destacada
+BAR = 8                      # franja de marca al pie, como en la destacada
 
 TITLE_SIZE = 70
 TITLE_LH = 84                # interlineado del título

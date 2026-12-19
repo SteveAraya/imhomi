@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_CR">
   <meta property="og:site_name" content="ImHomi">
-  <meta property="og:image" content="https://www.imhomi.com/og-image.png">
+  <meta property="og:image" content="https://www.imhomi.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ImHomi — todo lo que pasa en un alquiler, en una sola app">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Te invitaron a ImHomi">
   <meta name="twitter:description" content="Abrí la invitación con la app de ImHomi para llevar juntos el alquiler.">
-  <meta name="twitter:image" content="https://www.imhomi.com/og-image.png">
+  <meta name="twitter:image" content="https://www.imhomi.com/og-image.jpg">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -33,19 +33,19 @@
   <meta name="theme-color" content="#0F2329">
   <!-- Todo con el camino desde la raíz: la página se sirve en /i/<código>, y
        un "css/site.css" relativo se buscaba en /i/css/site.css. -->
-  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/fonts.css">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2?v=c940764593" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css?v=6dd9afd1a2">
 </head>
 <body class="legal-page">
 
   <a class="skip" href="#main">Saltar al contenido</a>
 
   <header class="hdr hdr--solid" id="hdr">
-    <a href="/" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
-    <!-- A las tiendas de esta misma página (M10): al inicio del sitio, la
-         persona dejaba la página donde estaba su código. -->
-    <a href="#bajar" class="btn btn--coral btn--sm">Bajar la app</a>
+    <a href="/" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
+    <!-- Mientras las tiendas dicen «Pronto», escribirnos es lo único que se
+         puede hacer: el botón dice eso (auditoría web A2). Abre el correo y no
+         saca a la persona de la página donde está su código (M10). -->
+    <a href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi" class="btn btn--coral btn--sm">Quiero probarla</a>
   </header>
 
   <main id="main" class="legal invitacion">
@@ -99,7 +99,7 @@
   <footer class="foot">
     <div class="wrap">
       <div class="foot-top">
-        <a href="/" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+        <a href="/" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
         <nav aria-label="Pie de página">
           <a href="/#diferencia">La diferencia</a><a href="/#capacidades">Qué podés hacer</a><a href="/#solo-aca">Solo acá</a><a href="/#confianza">Confianza</a><a href="/privacy.html">Privacidad</a><a href="/terms.html">Términos</a><a href="/eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
         </nav>
@@ -109,7 +109,7 @@
     </div>
   </footer>
 
-  <script src="/js/site.js"></script>
-  <script src="/js/invitacion.js"></script>
+  <script src="/js/site.js?v=3377a180a2"></script>
+  <script src="/js/invitacion.js?v=855a5bea7b"></script>
 </body>
 </html>

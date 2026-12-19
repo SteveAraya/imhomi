@@ -94,7 +94,7 @@
   const CHIPS = [
     [['bell', 'g', 'Alerta guardada', '3 cuartos nuevos en San Pedro'], ['shield', 't', 'Anuncio verificado', 'Lo ves antes de escribir']],
     [['chat', 't', 'Ana respondió', 'El chat queda con el anuncio'], ['star', 'g', 'Ana · ★ 4,9', '23 calificaciones']],
-    [['calendar', 't', 'Visita confirmada', '29/11 · 10:00'], ['pin', 'g', 'Dirección exacta', 'Se comparte al confirmar']],
+    [['calendar', 't', 'Visita confirmada', 'sáb 12 dic · 10:00 a. m.'], ['pin', 'g', 'Dirección exacta', 'Se comparte al confirmar']],
     [['doc', 'c', 'Propuesta de contrato', 'Ana definió los términos'], ['check', 't', 'Contrato activo', 'Lo aceptaste desde la app']],
     // La tarjeta pasa de «Pendiente» a «Activa»: aceptó la propuesta. Con un
     // código de invitación nace activa, sin pasar por pendiente.
@@ -238,6 +238,7 @@
   })();
   const words = $$('.sw', gapTitle), race = $('#race'), stEls = $$('#race .st');
   const laneThem = $('#laneThem'), laneUs = $('#laneUs'), gapFoot = $('#gapFoot');
+  const losses = $$('.gf-loss li', gapFoot), wideGap = matchMedia('(min-width: 47.5625em)');
   let lastP = -1;
   const renderGap = (p) => {
     if (Math.abs(p - lastP) < .0005) return; lastP = p;
@@ -248,7 +249,12 @@
     laneThem.style.setProperty('--f', Math.min(f, 1 / 6).toFixed(4));
     race.classList.toggle('broken', f > 1 / 6 + .03);
     stEls.forEach((s, i) => s.classList.toggle('on', f >= (i + .55) / 6));
-    gapFoot.classList.toggle('on', p > .84);
+    // Compu: la frase aparece cuando el clasificado se rompe, y cada pérdida cae debajo de su momento
+    // (Acordar, Convivir, Salir) cuando ImHomi lo pasa. Teléfono: una sola frase al final.
+    if (wideGap.matches) {
+      gapFoot.classList.toggle('on', f > 1 / 6 + .03);
+      losses.forEach((li, i) => li.classList.toggle('on', f >= (i + 3 + .55) / 6));
+    } else gapFoot.classList.toggle('on', p > .84);
   };
   // ¿Entra la escena entera debajo de la cabecera? Si no (pantalla baja, texto agrandado),
   // deja de fijarse y se arma mientras se lee de corrido: nada queda recortado.
@@ -295,7 +301,7 @@
       tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).hidden = !on; });
     };
     moveInd(t);
-    if (document.startViewTransition && !reduce && !isPaused()) { $('#panels').style.viewTransitionName = 'caps'; document.startViewTransition(swap); }
+    if (document.startViewTransition && !reduce && !isPaused()) { $('#panels').style.viewTransitionName = 'caps'; document.startViewTransition(swap).ready.catch(() => {}); /* una más rápida la salta: no es un error */ }
     else swap();
     if (focus) t.focus({ preventScroll: true });
   };
@@ -319,10 +325,29 @@
   const placeInd = () => { fitTabs(); moveInd(tabs.find(t => t.getAttribute('aria-selected') === 'true')); };
   addEventListener('resize', placeInd); document.fonts?.ready.then(placeInd); placeInd();
 
-  $$('.cap .ico').forEach(i => { i.dataset.ic = i.querySelector('use').getAttribute('href').replace('#i-', ''); });
+  /* ---------- Hoy vs. con ImHomi: cada fila tacha el hoy y enciende lo de ImHomi al verse ---------- */
+  $$('.vs-us .ico').forEach(i => { i.dataset.ic = i.querySelector('use').getAttribute('href').replace('#i-', ''); });
+  const vsRows = $$('.vs-row');
+  const lightRow = (r) => {
+    r.classList.add('on');
+    if (instant()) return;
+    // El ícono hace su gesto cuando la fila termina de encenderse, y después queda libre para el cursor.
+    setTimeout(() => { r.classList.add('pop'); setTimeout(() => r.classList.toggle('pop', false), 1100); }, 700);
+  };
+  if (reduce) vsRows.forEach(r => r.classList.add('on'));
+  else {
+    const vsIO = new IntersectionObserver(es => {
+      // Las que entran juntas se encienden en cascada, de arriba abajo.
+      es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, k) => {
+        vsIO.unobserve(e.target);
+        if (instant()) lightRow(e.target); else setTimeout(() => lightRow(e.target), k * 170);
+      });
+    }, { threshold: .55, rootMargin: '0px 0px -8% 0px' });
+    vsRows.forEach(r => vsIO.observe(r));
+  }
   /* Borde de luz que sigue al cursor */
   if (fine) $('#capacidades').addEventListener('pointermove', e => {
-    const c = e.target.closest?.('.cap'); if (!c) return;
+    const c = e.target.closest?.('.vs-us'); if (!c) return;
     const r = c.getBoundingClientRect();
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   });
@@ -401,16 +426,20 @@
     const d = $('#demo-deposito'), at = later('deposito'), lis = $$('.inv li', d);
     const A = $('#mkA'), B = $('#mkB'), zone = $('#zone'), tug = $('#tug'), deal = $('#deal');
     const pos = v => (v / 240000 * 100) + '%';
+    // Lo que separa a las dos propuestas. El <b> se crea de nuevo en cada vuelta: un conteo a medias
+    // de la anterior sigue escribiendo en el viejo, no en este.
+    const gap = $('#tugGap'); gap.innerHTML = 'En discusión: <b>₡60.000</b>'; gap.classList.remove('cero');
+    const gapTo = (a, b) => countTo($('b', gap), a, b, 900);
     lis.forEach(l => l.classList.remove('seen')); deal.classList.remove('on'); tug.classList.remove('met');
     A.style.left = pos(180000); B.style.left = pos(240000);
     A.querySelector('span').textContent = 'Ana propone ₡180.000';
     B.querySelector('span').textContent = 'Vos: ₡240.000';
     zone.style.left = pos(180000); zone.style.right = '0%';
     lis.forEach((l, i) => at(() => l.classList.add('seen'), 300 + i * 450));
-    at(() => { A.style.left = pos(210000); A.querySelector('span').textContent = 'Ana propone ₡210.000'; zone.style.left = pos(210000); }, 1800);
-    at(() => { B.style.left = pos(228000); B.querySelector('span').textContent = 'Vos: ₡228.000'; zone.style.right = (100 - 228000 / 2400) + '%'; }, 2700);
-    at(() => { A.style.left = pos(228000); zone.style.left = pos(228000); A.querySelector('span').textContent = 'Ana acepta'; }, 3700);
-    at(() => { tug.classList.add('met'); B.querySelector('span').textContent = 'Acordado ₡228.000'; deal.classList.add('on'); }, 4600);
+    at(() => { A.style.left = pos(210000); A.querySelector('span').textContent = 'Ana propone ₡210.000'; zone.style.left = pos(210000); gapTo(60000, 30000); }, 1800);
+    at(() => { B.style.left = pos(228000); B.querySelector('span').textContent = 'Vos: ₡228.000'; zone.style.right = (100 - 228000 / 2400) + '%'; gapTo(30000, 18000); }, 2700);
+    at(() => { A.style.left = pos(228000); zone.style.left = pos(228000); A.querySelector('span').textContent = 'Ana acepta'; gapTo(18000, 0); }, 3700);
+    at(() => { tug.classList.add('met'); B.querySelector('span').textContent = 'Acordado ₡228.000'; deal.classList.add('on'); gap.textContent = 'Nada en discusión'; gap.classList.add('cero'); }, 4600);
   };
 
   const demoIO = new IntersectionObserver(es => es.forEach(e => {
@@ -454,7 +483,7 @@
         msg.innerHTML = '<b>Las dos partes calificaron.</b> Se revelan juntas, nadie respondió viendo la otra nota.';
         blindT.push(setTimeout(() => {
           you.classList.add('turned'); her.classList.add('turned'); again.hidden = false;
-          if (!instant()) burst($('.blind'));
+          if (!instant()) { burst($('.blind')); $('#guiaPerro').classList.add('feliz'); }
         }, reduce ? 0 : 900));
       };
       if (herDone) reveal();
@@ -462,16 +491,45 @@
     });
   });
   $('#stars').addEventListener('mouseleave', () => { if (!stars[0].disabled) paintStars(0); });
+  // Un grupo de radios es una sola parada de Tab y se recorre con las flechas
+  // (APG): la flecha marca la nota, como el mouse; Espacio o Enter la envía.
+  const rove = (k) => stars.forEach((b, i) => { b.tabIndex = i === k ? 0 : -1; });
+  rove(0);
+  $('#stars').addEventListener('keydown', (e) => {
+    const at = stars.indexOf(document.activeElement);
+    if (at < 0 || stars[0].disabled) return;
+    const to = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: stars.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const k = (to + stars.length) % stars.length;
+    rove(k); stars[k].focus(); paintStars(k + 1);
+  });
+  // Al salir del grupo sin enviar, queda como estaba: sin nota y la parada en la primera.
+  $('#stars').addEventListener('focusout', (e) => {
+    if (stars[0].disabled || stars.includes(e.relatedTarget)) return;
+    paintStars(0); rove(0);
+  });
   again.addEventListener('click', () => {
     blindT.forEach(t => { clearTimeout(t); clearInterval(t); });
     you.classList.remove('turned'); her.classList.remove('turned'); again.hidden = true;
-    stars.forEach(b => b.disabled = false); paintStars(0);
+    $('#guiaPerro').classList.remove('feliz');
+    stars.forEach(b => b.disabled = false); paintStars(0); rove(0);
     youState.className = 'st8'; youState.innerHTML = '<i></i>Todavía no calificaste';
     msg.textContent = 'Tocá una estrella para calificar a Ana.';
     stars[0].focus();
     blindT.push(setTimeout(herRates, 600));
   });
   new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { if (!herStarted) herRates(); o.disconnect(); } }), { threshold: .25 }).observe($('.blind'));
+
+  /* ---------- Preguntas: acordeón (botón con aria-expanded y su región) ---------- */
+  $$('#faq .faq-item').forEach(item => {
+    const q = $('.faq-q', item);
+    q.addEventListener('click', () => {
+      const open = q.getAttribute('aria-expanded') !== 'true';
+      q.setAttribute('aria-expanded', open);
+      item.classList.toggle('open', open);
+    });
+  });
 
   /* La ilustración con profundidad */
   const ruta = $('#ruta');
@@ -494,7 +552,9 @@
     // no se dibuja. Pasa en celulares y en notebooks, donde el contenido llega casi al borde.
     cam.classList.toggle('off', g < 22);
     if (g < 22) { total = 0; return; }
-    const H = root.scrollHeight;
+    // El alto del contenido, no scrollHeight: ese cuenta también al propio camino y nunca bajaría
+    // cuando la página se acorta (otra pestaña, una pregunta que se cierra).
+    const H = document.body.offsetHeight;
     cam.setAttribute('viewBox', `0 0 ${W} ${H}`); cam.style.height = H + 'px';
     const L = g, R = W - g;
     // Cruza de lado a lado en diagonal, dentro del margen de arriba de cada sección: nunca sobre el texto.
@@ -503,7 +563,7 @@
     const box = $('.cta-box'), bx = box.getBoundingClientRect(), endX = Math.min(R, bx.left + bx.width * .76);
     const pts = [[W / 2, hb - 30], [L, hb + 30],
       ...cross('#capacidades', L, R), ...cross('#solo-aca', R, L), ...cross('#confianza', L, R),
-      ...cross('#descargar', R, endX), [endX, docY(box) - 2]];
+      ...cross('#preguntas', R, L), ...cross('#descargar', L, endX), [endX, docY(box) - 2]];
     let d = `M${pts[0][0]} ${pts[0][1]}`;
     for (let i = 1; i < pts.length - 1; i++) {
       const [px, py] = pts[i - 1], [x, y] = pts[i], [nx, ny] = pts[i + 1];
@@ -536,8 +596,73 @@
     road.style.strokeDashoffset = total - l;
     car.setAttribute('transform', `translate(${x} ${y})`);
     cam.classList.toggle('go', l > 4 && !reduce);
-    cam.classList.toggle('arrived', l >= total - 1);
+    const arrived = l >= total - 1;
+    cam.classList.toggle('arrived', arrived);
+    if (arrived && !wasArrived) llegar();
+    wasArrived = arrived;
   }
+  /* ---------- El perro y el gato: guías que reaccionan ---------- */
+  // En la ruta del cierre festejan cuando la casita del camino llega (en el teléfono, donde el camino
+  // no se dibuja, cuando la ilustración termina de armarse). Esperan a que la familia ya esté a la vista.
+  let rutaAt = 0, llegoT, wasArrived = false;
+  const llegar = () => {
+    if (!rutaAt || reduce) return;
+    clearTimeout(llegoT);
+    llegoT = setTimeout(() => {
+      if (isPaused()) return;
+      ruta.classList.remove('llego'); void ruta.getBoundingClientRect(); ruta.classList.add('llego');
+    }, Math.max(0, rutaAt + 4600 - performance.now()));
+  };
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    rutaAt = performance.now(); o.disconnect();
+    if (cam.classList.contains('off') || cam.classList.contains('arrived')) llegar();
+  }, { rootMargin: '0px 0px -12% 0px' }).observe(ruta);
+  // Las que se asoman (Confianza y el equipo) arrancan su gesto cuando se ven.
+  // Se mira el contenedor: el perro arranca escondido debajo del borde (recortado), y así nunca «se vería».
+  $$('.guia').forEach(g => new IntersectionObserver(([e], o) => { if (e.isIntersecting) { g.classList.add('vivo'); o.disconnect(); } }, { rootMargin: '0px 0px -15% 0px' }).observe(g.closest('.tcard, .fotos') || g));
+
+  /* ---------- Teléfono: «Solo acá» se desliza de lado, con sus puntos ---------- */
+  const stackEl = $('#stack'), scs = $$('#stack .sc');
+  const dots = document.createElement('div'); dots.className = 'stack-dots';
+  scs.forEach((c, i) => {
+    const d = document.createElement('button'); d.type = 'button';
+    d.setAttribute('aria-label', `Ver la ${['primera', 'segunda', 'tercera'][i] || (i + 1)}: ${$('.ktag', c).textContent}`);
+    d.addEventListener('click', () => stackEl.scrollTo({ left: c.offsetLeft - stackEl.offsetLeft - parseFloat(getComputedStyle(stackEl).paddingLeft), behavior: reduce ? 'auto' : 'smooth' }));
+    dots.append(d);
+  });
+  stackEl.after(dots);
+  const dotBtns = [...dots.children];
+  const markDot = () => {
+    const x = stackEl.scrollLeft + stackEl.clientWidth / 2;
+    let k = 0; scs.forEach((c, i) => { if (c.offsetLeft - stackEl.offsetLeft <= x) k = i; });
+    dotBtns.forEach((b, i) => b.toggleAttribute('aria-current', i === k));
+  };
+  stackEl.addEventListener('scroll', markDot, { passive: true }); markDot();
+
+  /* ---------- Menú: la sección en la que estás ---------- */
+  const spy = $$('#nav a').map(a => [a, $(a.getAttribute('href'))]).filter(([, s]) => s);
+  const spyRender = () => {
+    const y = innerHeight * .4;
+    let cur = null;
+    spy.forEach(([a, s]) => { const r = s.getBoundingClientRect(); if (r.top <= y && r.bottom > y) cur = a; });
+    site.setNavCurrent(cur);
+  };
+  site.onScroll(spyRender);
+
+  /* ---------- Teléfono: «Quiero probarla» a mano, entre el hero y el cierre ---------- */
+  const dock = $('#dock'), cierre = $('#descargar'), dockMQ = matchMedia('(max-width: 40em)');
+  let dockOn = false;
+  const dockRender = () => {
+    // Tampoco durante «La diferencia»: es una escena fija de pantalla entera y su frase final va abajo.
+    const g = gap.getBoundingClientRect();
+    const on = dockMQ.matches && hero.getBoundingClientRect().bottom < 0 && !(g.top < innerHeight && g.bottom > innerHeight * .35) && cierre.getBoundingClientRect().top > innerHeight * .9;
+    if (on === dockOn) return;
+    dockOn = on;
+    dock.classList.toggle('on', on); root.classList.toggle('dock-on', on);
+  };
+  site.onScroll(dockRender);
+
   site.onScroll(renderCamino);
   let campT;
   const rebuild = () => { clearTimeout(campT); campT = setTimeout(buildCamino, 120); };

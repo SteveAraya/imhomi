@@ -34,13 +34,14 @@
     [ask, done, invalid].forEach((s) => { s.hidden = s !== section; });
     window.imhomiPaso(section, focus);
   };
-  const showInvalid = (text) => {
+  const showInvalid = (text, title) => {
+    if (title) $('#datos-invalid-title').textContent = title;
     if (text) $('#datos-invalid-text').textContent = text;
     show(invalid, $('#datos-invalid-title'));
   };
 
   if (!token) {
-    showInvalid('El enlace está incompleto. Pedilo de nuevo desde la app.');
+    showInvalid('Pedilo de nuevo desde la app.', 'Este enlace está incompleto');
     return;
   }
   show(ask);

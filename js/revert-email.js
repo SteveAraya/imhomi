@@ -42,7 +42,7 @@
   if (!token) {
     showInvalid(
       'Este enlace está incompleto',
-      'Abrilo de nuevo desde el correo, tocando el botón "Deshacer el cambio".'
+      'Abrilo de nuevo desde el correo, tocando el botón «Deshacer el cambio».'
     );
     return;
   }

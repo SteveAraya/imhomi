@@ -56,11 +56,29 @@
   let hdrT; addEventListener('resize', () => { clearTimeout(hdrT); hdrT = setTimeout(fitHdr, 120); });
   document.fonts?.ready.then(fitHdr);
 
-  /* Indicador del menú que se desliza */
-  const ind = $('#nav .nav-ind');
-  if (ind) document.querySelectorAll('#nav a').forEach(a => a.addEventListener('mouseenter', () => {
+  /* Indicador del menú que se desliza: va al enlace apuntado y, si no, descansa en la sección actual */
+  const nav = $('#nav'), ind = $('#nav .nav-ind');
+  const links = nav ? [...nav.querySelectorAll('a')] : [];
+  let navCur = null;
+  const place = (a) => {
+    if (!ind) return;
+    if (!a) { ind.classList.remove('on'); return; }
+    // Si estaba escondido, aparece ya en su lugar en vez de viajar desde el borde.
+    const jump = !ind.classList.contains('on') && !nav.matches(':hover');
+    if (jump) ind.style.transition = 'opacity .3s';
     ind.style.left = a.offsetLeft + 'px'; ind.style.width = a.offsetWidth + 'px';
-  }));
+    ind.classList.add('on');
+    if (jump) { void ind.offsetWidth; ind.style.transition = ''; }
+  };
+  links.forEach(a => a.addEventListener('mouseenter', () => place(a)));
+  nav?.addEventListener('mouseleave', () => place(navCur));
+  const setNavCurrent = (a) => {
+    if (!nav || a === navCur) return;
+    navCur = a;
+    links.forEach(l => { if (l === a) l.setAttribute('aria-current', 'true'); else if (l.getAttribute('aria-current') === 'true') l.removeAttribute('aria-current'); });
+    if (!nav.matches(':hover')) place(a);
+  };
+  addEventListener('resize', () => { if (nav && navCur && !nav.matches(':hover')) place(navCur); });
 
   /* ---------- Pie: el nombre gigante se llena al llegar al final ---------- */
   const giant = $('#giant'), gFill = $('#gFill');
@@ -83,6 +101,6 @@
     fns.push(render);
   }
 
-  window.ImHomi = { onScroll: (f) => fns.push(f), isPaused: () => paused, tick: onScroll };
+  window.ImHomi = { onScroll: (f) => fns.push(f), isPaused: () => paused, tick: onScroll, setNavCurrent };
   onScroll();
 })();

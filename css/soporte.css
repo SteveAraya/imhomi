@@ -46,6 +46,11 @@ kbd{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:
    ===================================================================== */
 .auth{position:relative;z-index:1;min-height:100dvh;display:grid;justify-items:center;align-content:center;padding:max(40px,env(safe-area-inset-top)) var(--gutter) 40px}
 .auth-side{width:min(440px,100%)}
+/* La tarjeta llega sin ningún paso a la vista y soporte.js muestra «Iniciar
+   sesión» al cargar: como .auth centra en vertical, todo el costado saltaba
+   (CLS 0,15 en el teléfono). Hasta que hay un paso, no se pinta; sin JavaScript
+   se ve igual que antes, con el aviso del <noscript>. */
+.sop:not(:has(> noscript > *)) .auth-side:not(:has(.card > .step:not([hidden]))){visibility:hidden}
 
 /* La marca de arriba: la casa con brillo, el nombre y la frase. */
 .brand{display:flex;flex-direction:column;align-items:center;text-align:center}

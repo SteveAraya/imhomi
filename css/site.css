@@ -3,9 +3,68 @@
    Tokens, cabecera flotante, botones, pie con el nombre gigante,
    control de pausa y movimiento reducido.
    ===================================================================== */
+/* ---------- Tipografías ----------
+   Servidas desde el propio sitio (assets/fonts). Venían de Google Fonts: cada
+   visita le mandaba la IP a Google, y la Política lo tenía que declarar
+   (decisión del dueño, 26/11/2026). Son los mismos archivos que servía Google
+   —Inter variable 400–900 e Instrument Serif—, en los subconjuntos latino y
+   latino extendido, con font-display: swap: el texto se ve enseguida con la
+   de respaldo y cambia cuando llega la fuente. Van acá y no en una hoja
+   aparte: una hoja que bloquea la primera pintura menos.
+   Licencia: SIL Open Font License 1.1, en assets/fonts/OFL-*.txt.
+   Si se cambia una fuente o se suma un peso, va acá: es la única definición. */
+/* El ₡ (U+20A1) solo, en un archivo de 1 KB: es lo único del latino extendido
+   que usa el sitio, y por él la portada bajaba los 85 KB de inter-latin-ext.
+   Sacado de ese mismo archivo con pyftsubset (variable, con su licencia):
+   pyftsubset inter-latin-ext.woff2 --unicodes=U+20A1 --layout-features='*'
+     --name-IDs='*' --name-languages='*' --flavor=woff2 --output-file=inter-colon.woff2 */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(../assets/fonts/inter-colon.woff2?v=c6500b0187) format('woff2');
+  unicode-range: U+20A1;
+}
+/* Inter, variable: un archivo para todos los pesos que usa el sitio. */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(../assets/fonts/inter-latin-ext.woff2?v=a28eb6d3cc) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0, U+20A2-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url(../assets/fonts/inter-latin.woff2?v=c940764593) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Instrument Serif: solo la cursiva, que es la única que usa el sitio. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/instrument-serif-italic-latin-ext.woff2?v=a04fc7ed18) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../assets/fonts/instrument-serif-italic-latin.woff2?v=6ee678c33f) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --bg:#0F2329; --bg-2:#0B1C21; --deep:#08161B; --card:#14303A; --card-2:#1E3842;
+  --bg:#0F2329; --bg-2:#0B1C21; --deep:#08161B; --card:#14303A;
   --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
   --ink:#F4F8F7; --ink-2:#C2D2D3; --muted:#8FA9AC;
   --teal:#2A9D8F; --teal-l:#4ECDC4; --coral:#E76F51; --coral-l:#FF8A6B; --gold:#E6B840; --cream:#F9EBD3;
@@ -26,14 +85,20 @@ svg{display:block}
 [hidden]{display:none!important}
 .wrap{width:min(1180px,100% - var(--gutter) * 2);margin-inline:auto}
 :focus-visible{outline:2px solid var(--teal-l);outline-offset:3px;border-radius:8px}
+/* El título de un estado que el JS enfoca al mostrarlo (para el lector de pantalla) no es un
+   campo: sin el recuadro turquesa. Las pestañas de la portada sí lo necesitan. */
+.legal [tabindex="-1"]:not([role="tab"]):focus{outline:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:12px;background:var(--teal-l);color:#06231f;font-weight:700;transition:top .25s var(--ease)}
 .skip:focus{top:16px}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.005em}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-l)}
 .eyebrow::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
-.h2{font-size:clamp(2.1rem,4.6vw,3.9rem);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin-top:14px}
-.lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.15rem);max-width:600px;margin-top:18px}
+/* Titulares de sección: Inter 800 apretada contra la cursiva de Instrument Serif, más grande y en el
+   color de la sección (--acc). La escala sube con el ancho; el interletrado se cierra con el tamaño. */
+.h2{--acc:var(--ink);font-size:clamp(2.45rem,5.3vw,4.65rem);line-height:1;letter-spacing:-.052em;font-weight:800;margin-top:16px;text-wrap:balance}
+.h2 .serif{font-size:1.1em;line-height:.9;letter-spacing:-.02em;padding-right:.06em;color:var(--acc)}
+.lead{color:var(--ink-2);font-size:clamp(1rem,1.4vw,1.15rem);max-width:600px;margin-top:20px;text-wrap:pretty}
 
 /* ---------- Revelado al entrar ---------- */
 .js [data-reveal]{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
@@ -43,10 +108,14 @@ svg{display:block}
 .js .in .wi{transform:none}
 
 /* ---------- Cabecera flotante ---------- */
-.hdr{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:50;width:min(1180px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 9px 7px 14px;border-radius:999px;border:1px solid transparent;transition:background .5s,border-color .5s,box-shadow .5s,top .5s}
+.hdr{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;translate:-50% 0;z-index:50;width:min(1180px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:7px 9px 7px 14px;border-radius:999px;border:1px solid transparent;transition:background .5s,border-color .5s,box-shadow .5s,top .5s}
 .hdr.scrolled,.hdr--solid{background:rgba(8,22,27,.78);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border-color:var(--line);box-shadow:0 12px 40px -12px rgba(0,0,0,.5);top:10px}
 .logo{display:inline-flex;align-items:center;min-height:44px;padding-inline:8px;font-weight:900;font-size:1.45rem;letter-spacing:-.04em;line-height:1}
 .logo span{color:var(--teal-l)}
+/* El nombre que se lee es «ImHomi» (.sr): la ı sin punto y el punto aparte, dibujado con
+   ::before absoluto, hacían que el lector dijera «ImHom ı» (WCAG 2.5.3). El texto a la vista
+   queda en .logo-t, con el color de la marca y no el turquesa de la i. */
+.logo .logo-t{color:inherit}
 /* La i sin punto y el punto aparte: cae como el pin de la ilustración y deja una onda. */
 .idot{position:relative;display:inline-block;letter-spacing:0} /* sin el espaciado negativo de la marca: achicaba la caja y el punto, centrado en ella, quedaba corrido del palo */
 .idot::before{content:"";position:absolute;left:50%;top:var(--dt,.032em);width:var(--ds,.19em);height:var(--ds,.19em);margin-left:calc(var(--ds,.19em) / -2);border-radius:50%;background:currentColor}
@@ -63,7 +132,12 @@ svg{display:block}
 .nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
 .nav a[aria-current="page"]{background:rgba(255,255,255,.07)}
 .nav-ind{position:absolute;top:0;height:100%;border-radius:999px;background:rgba(255,255,255,.07);opacity:0;transition:left .45s var(--ease),width .45s var(--ease),opacity .3s}
-.nav:hover .nav-ind{opacity:1}
+.nav:hover .nav-ind,.nav-ind.on{opacity:1}
+/* La sección en la que estás (la marca home.js): la píldora se queda debajo y el punto de la i cae
+   debajo del nombre, como el de la marca. */
+.nav a[aria-current="true"]{color:var(--ink)}
+.nav a::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--teal-l);opacity:0;transform:translateY(-8px) scale(.4);transition:opacity .25s,transform .5s var(--spring)}
+.nav a[aria-current="true"]::after{opacity:1;transform:none}
 @media (max-width:53.75em){.nav{display:none}}
 /* Si no entra todo en la cabecera (texto agrandado), primero se va el menú y después el botón:
    lo mide site.js. El menú sigue completo en el pie. */
@@ -88,14 +162,17 @@ svg{display:block}
 /* =====================================================================
    PIE con el nombre gigante
    ===================================================================== */
-.foot{position:relative;padding:90px 0 36px;background:var(--deep);overflow:hidden;margin-top:clamp(80px,10vw,140px)}
+.foot{position:relative;padding:72px 0 36px;background:var(--deep);overflow:hidden;margin-top:clamp(64px,8vw,112px)}
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px 30px;align-items:center}
 .foot .logo{margin-left:-8px}
-.foot nav{display:flex;flex-wrap:wrap;gap:0 8px;margin-right:-10px}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 8px;margin-inline:-10px}
 .foot nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink-2);font-size:.92rem;transition:color .3s}
 .foot nav a:hover,.foot nav a[aria-current="page"]{color:var(--teal-l)}
 .foot nav .mail-l{color:var(--teal-l);font-weight:600}
-.giant{position:relative;margin-top:60px;font-weight:900;font-size:clamp(5rem,23vw,22rem);line-height:.84;letter-spacing:-.07em;text-align:center;white-space:nowrap;user-select:none}
+/* El nombre ocupa justo el ancho del contenido. Sus letras se salen de su caja (interlineado corto):
+   sin pointer-events:none tapaban el enlace de abajo. */
+.foot > .wrap{container-type:inline-size}
+.giant{position:relative;margin-top:44px;font-weight:900;font-size:23vw;font-size:29.3cqw;line-height:.84;letter-spacing:-.07em;text-align:left;text-indent:-.047em;white-space:nowrap;user-select:none;pointer-events:none}
 .giant > span{display:block}
 /* Dos capas idénticas: el contorno y el relleno caen exactamente uno sobre el otro. */
 .g-out{color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.14)}
@@ -113,12 +190,12 @@ svg{display:block}
 @property --wx{syntax:'<length>';inherits:false;initial-value:0px}
 @keyframes wave{to{--wx:240px}}
 .foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;margin-top:24px;padding-top:12px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.foot-bot > span{text-wrap:balance}
 .foot-bot a{display:inline-flex;align-items:center;gap:5px;min-height:44px}
 /* Degradé de DiMonkey, un punto más claro para que se lea sobre el fondo (AA). */
 .dm{font-weight:800;background:linear-gradient(90deg,#A585FF,#00E5FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (max-width:40em){
-  .foot{padding-top:64px}
-  .foot nav{margin:0 0 0 -10px}
+  .foot{padding-top:52px}
   .foot-bot{flex-direction:column;align-items:flex-start}
 }
 
@@ -163,6 +240,12 @@ svg{display:block}
 .legal .notice{margin:20px 0;padding:18px 20px;border-radius:18px;background:rgba(230,184,64,.08);border:1px solid rgba(230,184,64,.35);color:var(--ink-2)}
 .legal .notice strong:first-child{display:block;margin-bottom:4px;color:var(--gold)}
 .legal-page .foot{margin-top:100px}
+/* Las páginas de un trámite (contraseña, correo, mis datos, disponible) llegan
+   con todas sus secciones ocultas y el JS muestra una al cargar: si el pie se
+   pintaba antes, saltaba hacia abajo (CLS 0,27). Mientras no haya ninguna a la
+   vista, el pie no se pinta; sin JavaScript se ve el aviso del <noscript> y el
+   pie también. */
+main.legal:has(> .legal-in > section.revert):not(:has(> .legal-in > section.revert:not([hidden]), > .legal-in > noscript > *)) + .foot{visibility:hidden}
 
 /* =====================================================================
    Movimiento reducido: todo queda en su estado final
@@ -195,9 +278,6 @@ svg{display:block}
 .invitacion .badges{margin:6px 0 8px}
 /* La instrucción: el cuerpo de la página, no la fecha de un documento (M9). */
 .legal .inv-lead{margin:18px 0 40px;padding-bottom:28px;border-bottom:1px solid var(--line);font-size:1.05rem;color:var(--ink-2)}
-/* Las insignias de la página de la invitación no son enlaces («Pronto»): sin
-   el borde turquesa de algo que se toca (B10). */
-.invitacion .badge:hover{border-color:var(--line-2)}
 .inv-code-box{margin:-12px 0 32px}
 .legal .inv-code{margin:0;padding:22px 12px;border-radius:18px;text-align:center;font-size:clamp(2rem,9vw,2.6rem);line-height:1.2;font-weight:800;letter-spacing:.18em;color:var(--teal-l);background:rgba(42,157,143,.1);border:1.5px solid rgba(42,157,143,.35);font-variant-numeric:tabular-nums;-webkit-user-select:all;user-select:all}
 .inv-copy{width:100%;margin-top:12px}
@@ -211,7 +291,8 @@ svg{display:block}
 .reset-form{margin:24px 0 8px;max-width:440px}
 .reset-field{margin-bottom:18px}
 .reset-field label{display:block;margin-bottom:8px;color:var(--ink);font-weight:600;font-size:.95rem}
-.reset-field input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid var(--line-2);color:var(--ink);font:inherit;font-size:1rem}
+/* Borde a 3:1 contra el fondo (WCAG 1.4.11): con --line-2 el campo casi no se veía. */
+.reset-field input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;background:var(--card);border:1px solid rgba(255,255,255,.32);color:var(--ink);font:inherit;font-size:1rem}
 .reset-field input:focus-visible{outline:2px solid var(--teal-l);outline-offset:2px;border-color:transparent}
 .reset-field input[aria-invalid="true"]{border-color:rgba(231,111,81,.8)}
 .legal .reset-hint{margin:8px 0 0;color:var(--muted);font-size:.88rem;line-height:1.5}
@@ -247,7 +328,8 @@ svg{display:block}
    dicen «Pronto» y no son enlaces. */
 .badges{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .badge{position:relative;display:inline-flex;align-items:center;gap:12px;padding:13px 20px;border-radius:18px;background:#05141a;border:1px solid var(--line-2);transition:transform .35s var(--ease),border-color .3s}
-.badge:hover{border-color:rgba(78,205,196,.5)}
+/* No son enlaces («Pronto»): sin el borde turquesa de algo que se toca (B10). */
+.badge:hover{border-color:var(--line-2)}
 .badge svg{width:24px;height:24px;fill:#fff}
 .badge small{display:block;font-size:.66rem;color:var(--muted)}
 .badge b{font-size:1rem}

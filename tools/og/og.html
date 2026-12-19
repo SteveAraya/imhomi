@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- La imagen para redes (og-image.jpg, 1200 × 630). No se publica (tools/ está en
+       .vercelignore): la fotografía tools/og/generar.mjs. El logo, el titular, la bajada y el
+       teléfono no se copian: og.js los toma de index.html al abrir, así que la imagen sigue al
+       sitio con solo volver a generarla. Las rutas parten de la raíz del sitio. -->
+  <base href="/">
+  <title>Imagen para redes · ImHomi</title>
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="tools/og/og.css">
+</head>
+<body>
+  <main class="og" id="og">
+    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"></div>
+
+    <div class="og-copy">
+      <div class="og-logo" id="ogLogo"></div>
+      <div id="ogTitle"></div>
+      <p class="og-lead" id="ogLead"></p>
+      <p class="og-dom"><span class="dot"></span>imhomi.com</p>
+    </div>
+
+    <div class="og-stage" id="ogStage">
+      <!-- La primera ficha que acompaña al teléfono en la portada (js/home.js, CHIPS[0][0]). -->
+      <div class="float og-chip"><div class="chipc"><span class="ic g"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><span><b>Alerta guardada</b><small>3 cuartos nuevos en San Pedro</small></span></div></div>
+    </div>
+  </main>
+  <script src="tools/og/og.js"></script>
+</body>
+</html>

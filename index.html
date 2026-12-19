@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>ImHomi — Alquilar en Costa Rica, de principio a fin</title>
   <meta name="description" content="ImHomi cubre todo lo que pasa en un alquiler en Costa Rica: buscar casa o cuarto, chat, visitas, términos aceptados por ambas partes, convivencia, inventario y liquidación del depósito. Publicá gratis.">
   <meta name="keywords" content="alquiler Costa Rica, casas en alquiler, apartamentos en alquiler, cuartos en alquiler, roomie Costa Rica, contrato de alquiler, depósito de garantía, app alquiler Costa Rica">
@@ -15,25 +15,26 @@
   <meta property="og:locale" content="es_CR">
   <meta property="og:url" content="https://www.imhomi.com/">
   <meta property="og:site_name" content="ImHomi">
-  <meta property="og:image" content="https://www.imhomi.com/og-image.png">
+  <meta property="og:image" content="https://www.imhomi.com/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="ImHomi — todo lo que pasa en un alquiler, en una sola app">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ImHomi — Todo lo que pasa en un alquiler, en una sola app">
   <meta name="twitter:description" content="Desde buscar cuarto hasta liquidar el depósito. Incluso si ya estás alquilando.">
-  <meta name="twitter:image" content="https://www.imhomi.com/og-image.png">
+  <meta name="twitter:image" content="https://www.imhomi.com/og-image.jpg">
   <meta name="theme-color" content="#0F2329">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <!-- Las tipografías se sirven desde el sitio (css/fonts.css): ninguna visita le manda la IP a otro. -->
-  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/site.css">
-  <link rel="stylesheet" href="css/home.css">
+  <!-- Las tipografías se sirven desde el sitio (css/site.css): ninguna visita le manda la IP a otro. -->
+  <link rel="preload" href="assets/fonts/inter-latin.woff2?v=c940764593" as="font" type="font/woff2" crossorigin>
+  <!-- La cursiva del titular: sin esto se descubre recién al aplicar la hoja, y el h1 cambia de fuente tarde. -->
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2?v=6ee678c33f" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=6dd9afd1a2">
+  <link rel="stylesheet" href="css/home.css?v=93b519fd7d">
   <script>document.documentElement.classList.add('js')</script>
 
   <script type="application/ld+json">
@@ -118,29 +119,22 @@
     <g id="i-chev"><path d="M9 5l7 7-7 7"/></g>
     <g id="i-tune"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g>
     <g id="i-photo"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></g>
-    <g id="i-verified"><path d="M12 2.5l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21.5l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></g>
     <g id="i-checkc"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8 5.2-5.6"/></g>
-    <g id="i-bed"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></g>
     <g id="i-shower"><path d="M5 21V7a3 3 0 0 1 6 0"/><path d="M7.5 10h7a3.5 3.5 0 0 0-7 0z"/><path d="M9 14v1M12 14v1M15 14v1M10.5 17.5v1M13.5 17.5v1"/></g>
-    <g id="i-ruler"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></g>
     <g id="i-timer"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5"/></g>
     <g id="i-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.8v.1"/></g>
     <g id="i-hourglass"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></g>
     <!-- Íconos llenos de la app (Font Awesome) -->
     <g id="m-building"><path fill-rule="evenodd" d="M5 2h14v20h-5v-4h-4v4H5zM8 5v2h2V5zm6 0v2h2V5zM8 9v2h2V9zm6 0v2h2V9zm-6 4v2h2v-2zm6 0v2h2v-2z"/></g>
     <g id="m-house"><path d="M12 3 1.5 12H5v9h5.5v-6h3v6H19v-9h3.5z"/></g>
-    <g id="m-door"><path fill-rule="evenodd" d="M3 21V4l10-2v20zm7.5-10a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM14.5 4H20v15h2v2h-7.5z"/></g>
     <g id="m-ugroup"><circle cx="8.5" cy="7.5" r="3.8"/><circle cx="17" cy="8.5" r="3"/><path d="M1.5 20c0-4 3.1-6.8 7-6.8s7 2.8 7 6.8zM16.5 20c0-2.6-.8-4.6-2.3-6 .8-.4 1.7-.6 2.8-.6 3.1 0 5.5 2.3 5.5 6.6z"/></g>
     <g id="m-paw"><ellipse cx="5.5" cy="10.5" rx="2.1" ry="2.6"/><ellipse cx="9.3" cy="5.8" rx="2.1" ry="2.7"/><ellipse cx="14.7" cy="5.8" rx="2.1" ry="2.7"/><ellipse cx="18.5" cy="10.5" rx="2.1" ry="2.6"/><path d="M12 11c-3.1 0-6.3 4-6.3 6.6 0 1.9 1.5 2.7 3.1 2.2 1.3-.4 2.1-.8 3.2-.8s1.9.4 3.2.8c1.6.5 3.1-.3 3.1-2.2C18.3 15 15.1 11 12 11z"/></g>
     <g id="m-locdot"><path fill-rule="evenodd" d="M12 1.5a7.5 7.5 0 0 0-7.5 7.5c0 5.3 7.5 13.5 7.5 13.5s7.5-8.2 7.5-13.5A7.5 7.5 0 0 0 12 1.5zm0 10.3a2.8 2.8 0 1 1 0-5.6 2.8 2.8 0 0 1 0 5.6z"/></g>
-    <g id="m-mappin"><circle cx="12" cy="7" r="5"/><path d="M11 11h2v11h-2z"/></g>
-    <g id="m-compass"><path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm4.5 6-2.3 6.7-6.7 2.3 2.3-6.7z"/></g>
     <g id="m-search"><path fill-rule="evenodd" d="M10.5 2a8.5 8.5 0 0 1 6.8 13.6l4.6 4.6-2 2-4.6-4.6A8.5 8.5 0 1 1 10.5 2zm0 3a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11z"/></g>
     <g id="m-comment"><path fill-rule="evenodd" d="M12 3C6.5 3 2 6.6 2 11c0 2.3 1.2 4.4 3.2 5.8L4.4 21l4.6-2.3c1 .2 2 .3 3 .3 5.5 0 10-3.6 10-8S17.5 3 12 3zM7.6 12.4a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm4.4 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8zm4.4 0a1.4 1.4 0 1 1 0-2.8 1.4 1.4 0 0 1 0 2.8z"/></g>
     <g id="m-bell"><path d="M12 22.5a2.6 2.6 0 0 0 2.6-2.5H9.4a2.6 2.6 0 0 0 2.6 2.5zM19 15.5V11a7 7 0 0 0-5.5-6.8V3.4a1.5 1.5 0 0 0-3 0v.8A7 7 0 0 0 5 11v4.5L3 18v1h18v-1z"/></g>
     <g id="m-more"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></g>
     <g id="m-calcheck"><path fill-rule="evenodd" d="M7 2h2v2h6V2h2v2h2.5A1.5 1.5 0 0 1 21 5.5v15a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20.5v-15A1.5 1.5 0 0 1 4.5 4H7zM5 9v11h14V9zm10.3 2.3 1.4 1.4-5.7 5.7-3.4-3.4 1.4-1.4 2 2z"/></g>
-    <g id="m-env"><path fill-rule="evenodd" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5zm2 .9V17h14V7.4l-7 5.1z"/></g>
     <g id="m-plane"><path d="M22 2 2 10.5l7 2.6L19 5l-8.5 9.6v6.4l3.7-4.7 4.8 2.7z"/></g>
     <g id="m-inbox"><path fill-rule="evenodd" d="M4.5 3h15l2.5 9v7.5a1.5 1.5 0 0 1-1.5 1.5h-17A1.5 1.5 0 0 1 2 19.5V12zm1.6 2L4.3 12H9l1 2h4l1-2h4.7l-1.8-7z"/></g>
     <g id="m-send"><path d="M3 20.5 21 12 3 3.5V10l12 2-12 2z"/></g>
@@ -161,18 +155,19 @@
 
 <!-- ==================== CABECERA ==================== -->
 <header class="hdr" id="hdr">
-  <a href="#inicio" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+  <a href="#inicio" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
   <nav class="nav" id="nav" aria-label="Secciones">
     <span class="nav-ind" aria-hidden="true"></span>
     <a href="#diferencia">La diferencia</a>
     <a href="#capacidades">Qué podés hacer</a>
     <a href="#solo-aca">Solo acá</a>
     <a href="#confianza">Confianza</a>
+    <a href="#preguntas">Preguntas</a>
   </nav>
   <div class="hdr-end">
     <!-- Pausa de todo lo que se mueve solo (WCAG 2.2.2) -->
     <button class="pause" id="pause" type="button"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg><span class="pause-t">Pausar animaciones</span></button>
-    <a href="#descargar" class="btn btn--coral btn--sm magnet">Bajar la app</a>
+    <a href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi" class="btn btn--coral btn--sm magnet">Quiero probarla</a>
   </div>
 </header>
 
@@ -186,12 +181,12 @@
   <div class="spot" aria-hidden="true"></div>
 
   <div class="wrap hero-grid">
-    <div>
+    <div class="hero-copy">
       <span class="tag" data-reveal><span class="dot"></span>Próximamente en Costa Rica</span>
       <h1 data-split>Todo lo que pasa en un alquiler, <span class="serif shimmer">en una sola app</span></h1>
-      <p class="lead" data-reveal style="--d:4">Desde buscar cuarto hasta liquidar el depósito. Y si ya estás alquilando, traés tu contrato con un código y seguís desde ahí.</p>
+      <p class="lead" data-reveal style="--d:4">Desde buscar cuarto hasta liquidar el depósito. <span class="lead-more">Y si ya estás alquilando, traés tu contrato con un código y seguís desde ahí.</span></p>
       <div class="hero-cta" data-reveal style="--d:5">
-        <a href="#descargar" class="btn btn--coral magnet">Descargá la app <span class="arr">→</span></a>
+        <a href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi" class="btn btn--coral magnet">Quiero probarla <span class="arr">→</span></a>
         <a href="#diferencia" class="btn btn--glass magnet">Ver la diferencia</a>
       </div>
       <div class="claim" data-reveal style="--d:6"><b>Publicar es <em>gratis</em>.</b><span>Y nadie paga por aparecer primero.</span></div>
@@ -213,7 +208,7 @@
           <!-- 1 · Buscar: la principal (Postal con vidrio líquido) y, después, los resultados -->
           <div class="scr on">
             <div class="sv v1 p402" style="--sw:3300ms">
-              <img class="h-bg" src="assets/images/inicio-app.webp" alt="" width="402" height="874" decoding="async">
+              <img class="h-bg" src="assets/images/inicio-app.webp?v=f16a554e56" alt="" width="402" height="874" decoding="async">
               <div class="h-top">
                 <div class="h-marca a" style="--d:0"><span class="h-wm">ImHom<i>i</i></span><span class="h-pais">🇨🇷&nbsp; Costa Rica</span></div>
                 <h4 class="h-hero a" style="--d:80">Encontrá tu<b>hogar ideal</b></h4>
@@ -250,19 +245,36 @@
                 <div class="m-photo">
                   <svg class="scene" viewBox="0 0 350 170" preserveAspectRatio="xMidYMid slice"><circle cx="268" cy="54" r="26" fill="#FFE3A0" opacity=".85"/><path d="M0 128 Q90 98 180 120 T350 110 V170 H0Z" fill="#3F7D7B"/><path d="M0 150 Q120 128 230 146 T350 140 V170 H0Z" fill="#2E6461"/><g transform="translate(122 62)"><rect x="66" y="14" width="10" height="20" fill="#2B1D15"/><path d="M-4 52 L46 12 L96 52Z" fill="#2B1D15"/><rect x="8" y="50" width="76" height="52" fill="#CB4F2F"/><rect x="18" y="60" width="22" height="20" rx="2" fill="#FFCE63"/><path d="M29 60v20M18 70h22" stroke="#B98B4E" stroke-width="2"/><rect x="56" y="66" width="17" height="36" rx="2" fill="#2B1D15"/></g><ellipse cx="96" cy="150" rx="26" ry="18" fill="#4A8B87"/><ellipse cx="262" cy="148" rx="20" ry="15" fill="#4A8B87"/></svg>
                   <span class="m-ver2"><svg class="fl" viewBox="0 0 24 24"><use href="#m-verified"/></svg>Verificado</span>
-                  <span class="m-tr"><span class="m-fav" style="--d:4900"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+                  <span class="m-tr"><span class="m-fav m-fav--guarda" style="--d:4900"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
                   <span class="m-br"><span class="m-nfotos"><svg class="ln" viewBox="0 0 24 24"><use href="#i-photo"/></svg>6</span></span>
                 </div>
                 <div class="m-info">
                   <div class="m-tl"><b>Cuarto en casa compartida</b></div>
                   <div class="m-kind">Cuarto · San Pedro, Montes de Oca</div>
                   <div class="m-facts"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-shower"/></svg>Baño propio</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-door"/></svg>1 cupo libre</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-users"/></svg>2 viven ahí</span></div>
-                  <div class="m-attrs"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-calendar"/></svg>Disponible desde el 1 ene</span><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span></div>
+                  <div class="m-attrs"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-calendar"/></svg>Disponible desde el 1 ene 2027</span><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span></div>
                   <div class="m-incl"><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg>Incluye agua, internet y basura</div>
                   <div class="m-prow"><div class="m-price"><b>₡240.000</b><small>al mes</small></div><span class="m-rate"><svg class="fl" viewBox="0 0 24 24"><use href="#i-star"/></svg><strong>4,9</strong>anfitrión (23)</span></div>
                 </div>
               </div>
-              <div class="m-card a" style="--d:3750"><div class="m-photo" style="background:linear-gradient(160deg,#3F7D7B,#1E3842)"></div></div>
+              <!-- La segunda, como la deja la app con otros datos: sin «Verificado» (la insignia sale solo si
+                   lo está), sin fecha (se entra ya), baño compartido y otra calificación. La tapa la barra de
+                   abajo, igual que en la app cuando la lista sigue. -->
+              <div class="m-card a" style="--d:3750">
+                <div class="m-photo m-photo--noche">
+                  <svg class="scene" viewBox="0 0 350 170" preserveAspectRatio="xMidYMid slice"><mask id="mLuna"><rect width="350" height="170" fill="#fff"/><circle cx="64" cy="35" r="13" fill="#000"/></mask><circle cx="72" cy="40" r="15" fill="#FFE3A0" opacity=".9" mask="url(#mLuna)"/><g fill="#FFE3A0" opacity=".7"><circle cx="128" cy="24" r="1.6"/><circle cx="214" cy="18" r="1.3"/><circle cx="302" cy="34" r="1.6"/><circle cx="26" cy="78" r="1.2"/><circle cx="330" cy="70" r="1.2"/></g><path d="M0 132 Q100 108 200 126 T350 118 V170 H0Z" fill="#24504D"/><g transform="translate(108 30)"><path d="M-6 44 L67 6 L140 44Z" fill="#2B1D15"/><rect x="6" y="42" width="122" height="78" fill="#F3DDBC"/><rect x="6" y="80" width="122" height="4" fill="#E2C49A"/><rect x="18" y="52" width="22" height="20" rx="2" fill="#FFCE63"/><rect x="56" y="52" width="22" height="20" rx="2" fill="#FFCE63"/><rect x="94" y="52" width="22" height="20" rx="2" fill="#4A6E6B"/><path d="M50 84h34M50 84v-8M84 84v-8M56 84v-8M62 84v-8M68 84v-8M74 84v-8M80 84v-8" stroke="#2B1D15" stroke-width="2"/><rect x="18" y="92" width="22" height="18" rx="2" fill="#FFCE63"/><rect x="92" y="90" width="18" height="30" rx="2" fill="#2B1D15"/></g><path d="M0 158 Q110 146 220 156 T350 152 V170 H0Z" fill="#1B3F3C"/><ellipse cx="78" cy="152" rx="24" ry="17" fill="#2E6461"/><ellipse cx="282" cy="150" rx="22" ry="16" fill="#2E6461"/></svg>
+                  <span class="m-tr"><span class="m-fav"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span></span>
+                  <span class="m-br"><span class="m-nfotos"><svg class="ln" viewBox="0 0 24 24"><use href="#i-photo"/></svg>4</span></span>
+                </div>
+                <div class="m-info">
+                  <div class="m-tl"><b>Cuarto con balcón, cerca de la UCR</b></div>
+                  <div class="m-kind">Cuarto · San Pedro, Montes de Oca</div>
+                  <div class="m-facts"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-shower"/></svg>Baño compartido</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-door"/></svg>2 cupos libres</span><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-users"/></svg>3 viven ahí</span></div>
+                  <div class="m-attrs"><span><svg class="fl" viewBox="0 0 24 24"><use href="#m-paw"/></svg>Mascotas</span></div>
+                  <div class="m-incl"><svg class="ln" viewBox="0 0 24 24"><use href="#i-checkc"/></svg>Incluye agua, luz e internet</div>
+                  <div class="m-prow"><div class="m-price"><b>₡185.000</b><small>al mes</small></div><span class="m-rate"><svg class="fl" viewBox="0 0 24 24"><use href="#i-star"/></svg><strong>4,7</strong>anfitrión (9)</span></div>
+                </div>
+              </div>
               <div class="m-nav"><div class="m-pill"><span class="m-tab"><svg class="fl" viewBox="0 0 24 24"><use href="#m-comment"/></svg>Mensajes<em class="m-badge">2</em></span><span class="m-tab"><svg class="fl" viewBox="0 0 24 24"><use href="#m-bell"/></svg>Notificaciones</span><span class="m-tab"><svg class="fl" viewBox="0 0 24 24" style="width:20px;height:20px"><use href="#m-more"/></svg>Más</span></div><span class="m-orb on"><svg class="fl" viewBox="0 0 24 24"><use href="#m-search"/></svg></span></div>
               <i class="m-touch" style="left:340px;top:214px;--t:4900"></i>
             </div>
@@ -310,7 +322,7 @@
                   <div class="m-hours"><span>1 p. m.</span><span>2 p. m.</span><span>3 p. m.</span><span>4 p. m.</span><span>5 p. m.</span><span>6 p. m.</span><span>7 p. m.</span><span>8 p. m.</span></div>
                   <div class="m-hours"><span>8 a. m.</span><span>9 a. m.</span><span class="go" style="--d:1350">10 a. m.</span><span>11 a. m.</span><span>12 p. m.</span><span>1 p. m.</span><span>2 p. m.</span><span>3 p. m.</span></div>
                 </div>
-                <div class="m-hours"><span class="m-otra"><svg class="ln" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Otra</span></div>
+                <div class="m-hours"><span><svg class="ln" viewBox="0 0 24 24"><use href="#i-clock"/></svg>Otra</span></div>
                 <p class="m-shp">Ana la confirma, te propone otra fecha o la rechaza. Si no responde antes de la hora, vence. Te avisamos en cada caso.</p>
                 <div class="m-btn2 pri off go tap" style="--d:1350;--t:2350">Pedir la visita</div>
               </div>
@@ -358,7 +370,7 @@
                 <div class="m-term a" style="--d:260"><small>Día de pago</small><b>Día 5</b></div>
                 <div class="m-dep a" style="--d:320"><svg class="ln" viewBox="0 0 24 24"><use href="#i-shield"/></svg><span>Depósito de garantía</span><b>₡240.000</b></div>
                 <div class="m-sec a" style="--d:380"><svg class="fl" viewBox="0 0 24 24"><use href="#m-ugroup"/></svg>PARTES</div>
-                <div class="m-party a" style="--d:440"><span class="m-pav">AR</span><span><small>Propietaria</small><b>Ana Rodríguez</b></span></div>
+                <div class="m-party a" style="--d:440"><span class="m-pav">AR</span><span><small>Propietario</small><b>Ana Rodríguez</b></span></div>
               </div>
               <div class="m-bact"><div class="xf blk" style="--d:2650">
                 <div class="m-col"><span class="m-btn2 pri tap" style="--t:2450"><svg class="ln" viewBox="0 0 24 24" style="stroke-width:2.6"><use href="#i-check"/></svg>Aceptar contrato</span><span class="m-btn2 scd">Rechazar</span></div>
@@ -415,13 +427,13 @@
                   <div class="m-ded"><span>Llave del lavatorio</span><b>₡12.000</b></div>
                   <div class="m-done s2"><svg class="ln" viewBox="0 0 24 24"><use href="#i-handshake"/></svg><div><b>Acuerdo alcanzado</b><small>Devolución: ₡228.000</small></div></div>
                   <p class="m-silence s2">Cuando te llegue la devolución, marcala. Así queda registrado que se cerró.</p>
-                  <div class="m-col s0"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24" style="stroke-width:2.6"><use href="#i-check"/></svg>Aceptar la liquidación</span><span class="m-btn2 scd amb" id="sCounter"><svg class="ln" viewBox="0 0 24 24"><use href="#i-reply"/></svg>Contraproponer</span></div>
+                  <div class="m-col s0"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24" style="stroke-width:2.6"><use href="#i-check"/></svg>Aceptar la liquidación</span><span class="m-btn2 scd amb"><svg class="ln" viewBox="0 0 24 24"><use href="#i-reply"/></svg>Contraproponer</span></div>
                   <div class="m-col s2"><span class="m-btn2 pri"><svg class="ln" viewBox="0 0 24 24" style="stroke-width:2.6"><use href="#i-check"/></svg>Ya recibí la devolución</span></div>
                 </div>
               </div>
               <div class="m-bact"><div class="m-col"><span class="m-btn2 scd"><svg class="ln" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Ir al chat</span><span class="m-btn2 scd"><svg class="ln" viewBox="0 0 24 24"><use href="#i-star"/></svg>Calificar a Ana</span></div><small class="m-hasta">Hasta el dom 9 ene</small></div>
               <div class="m-dim2"></div>
-              <div class="m-counter" id="sSheet">
+              <div class="m-counter">
                 <div class="m-handle"></div>
                 <div class="m-shh">Contrapropuesta</div>
                 <small class="m-shs">Ana propone deducir ₡30.000 de tu depósito de ₡240.000.</small>
@@ -432,7 +444,7 @@
                 <div class="m-cl m-dev"><span>Te devolverían</span><b id="sRet">₡210.000</b></div>
                 <div class="m-in tall"><small>Explicá tu contrapropuesta</small><span>La pintura ya estaba así cuando entré.</span></div>
                 <p class="m-shp">Ana la acepta o te hace una oferta final. Si no responde a tiempo, queda la tuya.</p>
-                <span class="m-btn2 pri" id="sSend">Enviar contrapropuesta</span>
+                <span class="m-btn2 pri">Enviar contrapropuesta</span>
               </div>
               <i class="m-touch" style="left:197px;top:464px;--t:1500"></i>
               <i class="m-touch m-touch2" style="left:192px;top:774px;--t:3900"></i>
@@ -486,9 +498,21 @@
           <div class="fill"><span class="lane-label">Todo el trato, y todo queda registrado</span>
             <span class="head"><svg viewBox="0 0 24 24" fill="none" stroke="#2B1D15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-house"/></svg></span></div>
         </div>
+        <!-- En el teléfono la columna del clasificado mide 54 px: la frase va derecha, abajo de esa
+             columna, y no rotada adentro (auditoría web B5). Una de las dos se ve según el ancho. -->
+        <p class="void-cap"><span>Un clasificado:</span> <em>desde acá, arreglate.</em></p>
       </div>
 
-      <p class="gap-foot" id="gapFoot">Lo que nadie cubre es justo donde se pierde la plata: <strong class="mark">el acuerdo que nadie recuerda, el daño que apareció de la nada y el depósito que no volvió.</strong></p>
+      <!-- En la compu, las tres pérdidas caen del tramo vacío del clasificado, cada una debajo de su
+           momento (Acordar, Convivir, Salir); la frase ocupa el resto, debajo de los tres primeros. -->
+      <div class="gap-foot" id="gapFoot">
+        <p class="gf-lead">Lo que nadie cubre es justo <strong class="mark">donde se pierde la plata:</strong></p>
+        <ul class="gf-loss">
+          <li style="--k:0"><b>El acuerdo</b> que nadie recuerda</li>
+          <li style="--k:1"><b>El daño</b> que apareció de la nada</li>
+          <li style="--k:2"><b>El depósito</b> que no volvió</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -501,7 +525,7 @@
         <span class="eyebrow" data-reveal>Qué podés hacer</span>
         <h2 class="h2" data-split>Alquilar no es <span class="serif">una sola cosa</span></h2>
       </div>
-      <p class="lead" data-reveal style="--d:2">Son cuatro situaciones distintas, y podés estar en más de una a la vez. Esto es lo que ImHomi resuelve en cada una.</p>
+      <p class="lead" data-reveal style="--d:2">Son cuatro situaciones distintas, y podés estar en más de una a la vez. Elegí la tuya: así se resuelve hoy, y así con ImHomi.</p>
     </div>
 
     <div class="tabs" role="tablist" aria-label="Situaciones" id="tabs" data-reveal style="--d:3">
@@ -512,47 +536,141 @@
       <button class="tab" role="tab" id="t-dueno" aria-controls="p-dueno" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>Alquilo mi propiedad</button>
     </div>
 
+    <!-- Cada panel lleva su título solo para el lector de pantalla: a la vista repetía la pestaña
+         elegida, justo arriba (auditoría web B6). -->
     <div id="panels">
       <div class="panel" role="tabpanel" id="p-buscar" aria-labelledby="t-buscar">
-        <div class="panel-h"><h3>Busco dónde vivir</h3><span>casa, apartamento o cuarto</span></div>
-        <ul class="bento">
-          <li class="cap cap--wide" style="--i:0"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span><h4>Filtros que sí importan</h4><p>Mascotas, precio en colones o dólares, provincia, cantón y distrito, amueblado, cuántas personas pueden vivir. Y si querés un cuarto o la propiedad entera.</p></li>
-          <li class="cap" style="--i:1"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><h4>Alertas de búsqueda</h4><p>Guardás lo que buscás y te avisamos cuando aparece algo que calza.</p></li>
-          <li class="cap" style="--i:2"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><h4>Chat con quien publica</h4><p>Sin grupos de WhatsApp ni números sueltos. La conversación queda con el anuncio.</p></li>
-          <li class="cap" style="--i:3"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span><h4>Visitas agendadas</h4><p>Proponés día y hora, la otra parte confirma. Queda registrado quién dijo qué y cuándo.</p></li>
-          <li class="cap" style="--i:4"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><h4>Reputación antes de escribir</h4><p>Ves cómo califican a quien publica antes del primer mensaje.</p></li>
-          <li class="cap cap--wide" style="--i:5"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><h4>Favoritos</h4><p>Guardás los que te gustan y los comparás sin volver a buscarlos.</p></li>
-        </ul>
+        <div class="sr"><h3>Busco dónde vivir</h3><span>casa, apartamento o cuarto</span></div>
+        <p class="vs-scene">Tres grupos de alquileres, cuarenta comentarios que dicen <q>info</q> y el cuarto que te gustó ya se fue.</p>
+        <div class="vs-cols" aria-hidden="true"><span class="vs-h-hoy">Hoy</span><span class="vs-h-us">Con ImHom<i>i</i></span></div>
+        <ol class="vs">
+          <li class="vs-row" style="--i:0">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Pasar horas bajando por publicaciones en redes, sin poder filtrar nada.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Filtros que sí importan</h4><p>Mascotas, precio en colones o dólares, provincia, cantón y distrito, amueblado, solo anuncios verificados. Y si querés un cuarto o la propiedad entera.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:1">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Volver a revisar todos los días, por si apareció algo.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Alertas de búsqueda</h4><p>Guardás lo que buscás y te avisamos cuando aparece algo que calza.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:2">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Números sueltos y chats donde se pierde todo.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Chat con quien publica</h4><p>La conversación queda con el anuncio, no en tu lista de contactos.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:3">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x"><q>¿Le parece el sábado?</q> Y el sábado nadie se acuerda de la hora.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Visitas agendadas</h4><p>Proponés día y hora, la otra parte confirma. Queda registrado quién dijo qué y cuándo.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:4">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Escribirle a alguien de quien no sabés nada.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Reputación antes de escribir</h4><p>Ves cómo califican a quien publica antes del primer mensaje.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:5">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Capturas de pantalla perdidas entre las fotos del teléfono.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-heart"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Favoritos</h4><p>Guardás los que te gustan y los tenés juntos, sin volver a buscarlos.</p></div></div>
+          </li>
+        </ol>
       </div>
       <div class="panel" role="tabpanel" id="p-cuarto" aria-labelledby="t-cuarto" hidden>
-        <div class="panel-h"><h3>Comparto un cuarto</h3><span>busco roomie o busco cuarto</span></div>
-        <ul class="bento">
-          <li class="cap" style="--i:0"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-door"/></svg></span><h4>Cuartos, no solo propiedades</h4><p>Una categoría propia. El precio y el depósito que ves son <strong>por cuarto</strong>, no por la casa entera.</p></li>
-          <li class="cap cap--wide" style="--i:1"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><h4>Publicá tu cuarto, con permiso del propietario</h4><p>Le pedís la autorización a tu propietario desde la app. Cuando la da, el anuncio sale de tu contrato activo y hereda ubicación y servicios del anuncio del propietario. Vos ponés tu precio y tu depósito. Nada de subarriendo a escondidas.</p></li>
-          <li class="cap" style="--i:2"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span><h4>Cuántos lugares quedan</h4><p>El anuncio dice cuántos cupos tiene y cuántos siguen libres.</p></li>
-          <li class="cap" style="--i:3"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-split"/></svg></span><h4>Acuerdo de convivencia</h4><p>Cuánto pagás por mes, el depósito y desde cuándo, con su propio estado, aparte del contrato del propietario.</p></li>
-          <li class="cap" style="--i:4"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><h4>Calificá a tu roomie</h4><p>La convivencia también deja reputación.</p></li>
-        </ul>
+        <div class="sr"><h3>Comparto un cuarto</h3><span>busco roomie o busco cuarto</span></div>
+        <p class="vs-scene">Queda un cuarto libre en la casa, y el alquiler no se divide solo.</p>
+        <div class="vs-cols" aria-hidden="true"><span class="vs-h-hoy">Hoy</span><span class="vs-h-us">Con ImHom<i>i</i></span></div>
+        <ol class="vs">
+          <li class="vs-row" style="--i:0">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Un post con el precio de toda la casa, y a sacar la cuenta.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-door"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Cuartos, no solo propiedades</h4><p>Una categoría propia. El precio y el depósito que ves son <strong>por cuarto</strong>, no por la casa entera.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:1">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Subalquilar a escondidas y cruzar los dedos.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Publicá tu cuarto, con permiso del propietario</h4><p>Le pedís la autorización desde la app. Cuando la da, el anuncio sale de tu contrato activo y hereda ubicación y servicios. Vos ponés tu precio y tu depósito.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:2">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x"><q>¿Todavía hay campo?</q> en cada comentario.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Cuántos lugares quedan</h4><p>El anuncio dice cuántos cupos tiene y cuántos siguen libres.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:3">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Un acuerdo de palabra que cada quien recuerda distinto.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-split"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Acuerdo de convivencia</h4><p>Cuánto pagás por mes, el depósito y desde cuándo, con su propio estado, aparte del contrato del propietario.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:4">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">El roomie que se fue, y nadie más se entera de cómo convivía.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Calificá a tu roomie</h4><p>La convivencia también deja reputación.</p></div></div>
+          </li>
+        </ol>
       </div>
       <div class="panel" role="tabpanel" id="p-ya" aria-labelledby="t-ya" hidden>
-        <div class="panel-h"><h3>Ya estoy alquilando</h3><span>quiero traerlo a ImHomi</span></div>
-        <ul class="bento">
-          <li class="cap cap--wide" style="--i:0"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg></span><h4>Traé tu alquiler con un código</h4><p>No hace falta que empiece en ImHomi. Generás un código, se lo pasás a la otra parte y se une a la propiedad. Funciona en las dos direcciones: quien llegó primero trae al otro.</p></li>
-          <li class="cap" style="--i:1"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-swap"/></svg></span><h4>Cuatro maneras de sumarse</h4><p>Tu propietario, tu inquilino, un roomie, o quien te sucede en el contrato.</p></li>
-          <li class="cap" style="--i:2"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></span><h4>Inventario de la propiedad</h4><p>Cómo estaba todo al entrar, ítem por ítem. Sin esa línea base, cualquier daño se te puede atribuir.</p></li>
-          <li class="cap cap--wide" style="--i:3"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-coins"/></svg></span><h4>Liquidación del depósito</h4><p>Una parte propone el desglose contra el inventario y la otra acepta o contrapropone, dentro de la app, hasta que queda cerrado.</p></li>
-        </ul>
+        <div class="sr"><h3>Ya estoy alquilando</h3><span>quiero traerlo a ImHomi</span></div>
+        <p class="vs-scene">Firmaste hace meses, el contrato está en una gaveta y el depósito… ya se verá.</p>
+        <div class="vs-cols" aria-hidden="true"><span class="vs-h-hoy">Hoy</span><span class="vs-h-us">Con ImHom<i>i</i></span></div>
+        <ol class="vs">
+          <li class="vs-row" style="--i:0">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Tu alquiler empezó afuera y ahí se quedó: en papel y en un chat.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Traé tu alquiler con un código</h4><p>No hace falta que empiece en ImHomi. Generás un código, se lo pasás a la otra parte y se une a la propiedad. Quien llegó primero trae al otro.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:1">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Cada vez que alguien entra o se va, empezar de cero.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-swap"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Cuatro maneras de sumarse</h4><p>Tu propietario, tu inquilino, un roomie, o quien te sucede en el contrato.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:2">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Entrar sin anotar cómo estaba nada.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-clipboard"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Inventario de la propiedad</h4><p>Cómo estaba todo al entrar, ítem por ítem. Sin esa línea base, cualquier daño se te puede atribuir.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:3">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">El depósito que no vuelve, y ninguna prueba para pedirlo.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-coins"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Liquidación del depósito</h4><p>Una parte propone el desglose contra el inventario y la otra acepta o contrapropone, dentro de la app, hasta que queda cerrado.</p></div></div>
+          </li>
+        </ol>
       </div>
       <div class="panel" role="tabpanel" id="p-dueno" aria-labelledby="t-dueno" hidden>
-        <div class="panel-h"><h3>Alquilo mi propiedad</h3><span>soy el propietario</span></div>
-        <ul class="bento">
-          <li class="cap" style="--i:0"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg></span><h4>Publicar es gratis</h4><p>Sin comisión y sin pagar para que tu anuncio se vea.</p></li>
-          <li class="cap" style="--i:1"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><h4>Anuncio verificado</h4><p>Subís tres fotos desde la propiedad, soporte las revisa y tu anuncio muestra la insignia.</p></li>
-          <li class="cap" style="--i:2"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><h4>Términos que las dos partes aceptan</h4><p>Cada parte los acepta desde su cuenta. Las enmiendas y las renovaciones también se proponen y se aceptan en la app.</p></li>
-          <li class="cap" style="--i:3"><span class="ico ico--t"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><h4>Aviso antes del vencimiento</h4><p>Recordatorios conforme se acerca la fecha, para que renovar no sea una carrera.</p></li>
-          <li class="cap" style="--i:4"><span class="ico ico--g"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span><h4>Visitas ordenadas</h4><p>Las solicitudes llegan a un solo lugar, con día y hora.</p></li>
-          <li class="cap" style="--i:5"><span class="ico ico--c"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><h4>Reputación de los dos lados</h4><p>Calificás al inquilino y el inquilino te califica a vos.</p></li>
-        </ul>
+        <div class="sr"><h3>Alquilo mi propiedad</h3><span>soy el propietario</span></div>
+        <p class="vs-scene">Querés a alguien que cuide tu casa, no cuarenta mensajes preguntando el precio.</p>
+        <div class="vs-cols" aria-hidden="true"><span class="vs-h-hoy">Hoy</span><span class="vs-h-us">Con ImHom<i>i</i></span></div>
+        <ol class="vs">
+          <li class="vs-row" style="--i:0">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Pagar comisión, o pagar para que tu anuncio se vea.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Publicar es gratis</h4><p>Sin comisión y sin pagar para que tu anuncio se vea.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:1">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Fotos que pueden ser de cualquier casa.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-shield"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Anuncio verificado</h4><p>Subís tres fotos desde la propiedad, soporte las revisa y tu anuncio muestra la insignia.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:2">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Un contrato en papel que nadie vuelve a leer.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-doc"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Términos que las dos partes aceptan</h4><p>Cada parte los acepta desde su cuenta. Las enmiendas y las renovaciones también se proponen y se aceptan en la app.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:3">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Acordarte del vencimiento cuando ya se pasó.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--t" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-clock"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Aviso antes del vencimiento</h4><p>Recordatorios conforme se acerca la fecha, para que renovar no sea una carrera.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:4">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Mensajes a toda hora preguntando si se puede ir a ver.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--g" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-calendar"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Visitas ordenadas</h4><p>Las solicitudes llegan a un solo lugar, con día y hora.</p></div></div>
+          </li>
+          <li class="vs-row" style="--i:5">
+            <p class="vs-hoy"><span class="vs-tag">Hoy<span class="sr">:</span></span> <span class="vs-t"><span class="vs-x">Alquilarle a alguien sin ninguna referencia.</span></span></p>
+            <span class="vs-go" aria-hidden="true"><i></i><b><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></b></span>
+            <div class="vs-us"><span class="ico ico--c" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><div><h4><span class="sr">Con ImHomi: </span>Reputación de los dos lados</h4><p>Calificás al inquilino y el inquilino te califica a vos.</p></div></div>
+          </li>
+        </ol>
       </div>
     </div>
   </div>
@@ -570,7 +688,7 @@
         <div>
           <span class="ktag">Cuartos</span>
           <h3>Tu cuarto sale <span class="serif">de tu contrato</span></h3>
-          <p>Cerca de las universidades, lo normal es alquilar una casa entera y buscar con quién compartirla. Hoy eso se resuelve en Facebook.</p>
+          <p>Cerca de las universidades, lo normal es alquilar una casa entera y buscar con quién compartirla. Hoy eso se resuelve en grupos de redes sociales.</p>
           <p>Acá el anuncio del cuarto lo publica <strong>quien ya vive ahí</strong>, después de que <strong class="mark">el propietario autoriza</strong>. Hereda la ubicación y los servicios, y el precio es por cuarto.</p>
           <button class="replay" data-replay="cuarto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg>Ver otra vez</button>
         </div>
@@ -632,8 +750,8 @@
             <div class="mk mk--a" id="mkA"><span>Ana propone ₡210.000</span><i></i></div>
             <div class="mk mk--b" id="mkB"><i></i><span>Vos: ₡228.000</span></div>
           </div>
-          <div class="tug-scale"><span>₡0</span><span>Depósito: ₡240.000</span></div>
-          <div class="deal" id="deal"><span class="ck" style="width:32px;height:32px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="16" fill="none" stroke="#08161B" stroke-width="3" stroke-linecap="round"><use href="#i-check"/></svg></span><div><strong>Cerrado en ₡228.000</strong><small>Solo se descuenta la llave: el inventario de entrada lo respalda.</small></div></div>
+          <div class="tug-scale"><span class="tug-gap" id="tugGap">En discusión: <b>₡18.000</b></span><span>Depósito: ₡240.000</span></div>
+          <div class="deal" id="deal"><span style="width:32px;height:32px;border-radius:50%;background:var(--teal-l);display:grid;place-items:center;flex:none"><svg viewBox="0 0 24 24" width="16" fill="none" stroke="#08161B" stroke-width="3" stroke-linecap="round"><use href="#i-check"/></svg></span><div><strong>Cerrado en ₡228.000</strong><small>Solo se descuenta la llave: el inventario de entrada lo respalda.</small></div></div>
         </div>
       </article>
     </div>
@@ -685,6 +803,15 @@
         </div>
         <p class="blind-msg" id="blindMsg" aria-live="polite">Tocá una estrella para calificar a Ana.</p>
         <button class="replay again" id="blindAgain" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-replay"/></svg>Probar otra vez</button>
+        <!-- El perro de la ilustración se asoma por el borde y espera el resultado; cuando se revelan, menea la cola. -->
+        <svg class="guia guia-perro" id="guiaPerro" viewBox="764 1234 100 76" aria-hidden="true">
+          <g class="perro">
+            <use href="#rpPerroCuerpo"/>
+            <g class="p-cola"><use href="#rpPerroCola"/></g>
+            <g class="p-cabeza"><use href="#rpPerroCabeza"/><circle class="p-ojo" cx="793.5" cy="1248.5" r="2.4"/>
+              <g class="p-oreja"><use href="#rpPerroOreja"/></g></g>
+          </g>
+        </svg>
       </div>
 
       <div class="tcard" data-reveal style="--d:1">
@@ -713,19 +840,120 @@
   </div>
 </section>
 
-<!-- ==================== 07 · DESCARGAR ==================== -->
+<!-- ==================== 07 · QUIÉNES ESTAMOS DETRÁS ==================== -->
+<!-- Nombres, cargos y frases: de la sección de equipo de dimonkey.com (index.html y js/main.js, en español). -->
+<section class="sec equipo" id="equipo" aria-labelledby="equipoTitle">
+  <div class="wrap equipo-grid">
+    <div>
+      <span class="eyebrow" data-reveal>Quiénes estamos detrás</span>
+      <h2 class="h2" id="equipoTitle" data-split>Dos personas, <span class="serif">una obsesión</span></h2>
+      <p class="lead" data-reveal style="--d:2">Somos Steve y Alonso, de DiMonkey. Pensamos, diseñamos y programamos ImHomi entre los dos, desde la idea hasta la última línea de código. Nacimos en Costa Rica, y ImHomi también.</p>
+      <a class="equipo-dm" href="https://www.dimonkey.com" target="_blank" rel="noopener" data-reveal style="--d:3">Conocé <span class="dm">DiMonkey</span><span class="arr" aria-hidden="true">↗</span><span class="sr"> (se abre en otra pestaña)</span></a>
+    </div>
+    <ul class="fotos" id="fotos" data-reveal style="--d:2">
+      <li class="polaroid polaroid--a">
+        <img src="assets/images/steve.webp?v=dd2d370950" alt="" width="256" height="256" loading="lazy" decoding="async">
+        <b>Steve Araya</b><small>Cofundador · CEO</small>
+      </li>
+      <li class="polaroid polaroid--b">
+        <img src="assets/images/alonso.webp?v=e1912cc8c1" alt="" width="256" height="256" loading="lazy" decoding="async">
+        <b>Alonso Rojas</b><small>Cofundador · CTO</small>
+        <!-- El gato se sentó arriba de la foto: mira a Steve y mueve la cola cuando la sección aparece. -->
+        <svg class="guia guia-gato" viewBox="855 1230 62 78" aria-hidden="true">
+          <g class="gato" transform="translate(911 1226) scale(-.8 .8)">
+            <g class="g-cola"><use href="#rpGatoCola"/></g>
+            <use href="#rpGatoCuerpo"/>
+            <g class="g-oreja"><use href="#rpGatoOreja"/></g>
+          </g>
+        </svg>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== 08 · PREGUNTAS ==================== -->
+<!-- Solo preguntas con respuesta comprobada en la app, el backend o la Política de privacidad. -->
+<section class="sec faq" id="preguntas">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <span class="eyebrow" data-reveal>Preguntas</span>
+      <h2 class="h2" data-split>Lo que todos <span class="serif">nos preguntan</span></h2>
+      <p class="lead" data-reveal style="--d:2">¿Te quedó otra? Escribinos a <a href="mailto:hola@imhomi.com">hola@imhomi.com</a> y la contestamos.</p>
+    </div>
+
+    <ol class="faq-list" id="faq">
+      <li class="faq-item open" style="--c:var(--teal-l)">
+        <h3><button type="button" class="faq-q" id="fq-1" aria-expanded="true" aria-controls="fa-1"><span class="faq-n" aria-hidden="true">01</span><span class="faq-t">¿Cuánto cuesta publicar?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-1" role="region" aria-labelledby="fq-1"><div><div class="faq-in">
+          <p><strong>Nada.</strong> Publicar es gratis, sin comisión, y nadie paga por aparecer primero: tu anuncio compite por lo que ofrece, no por lo que pagó.</p>
+        </div></div></div>
+      </li>
+      <li class="faq-item" style="--c:var(--gold)">
+        <h3><button type="button" class="faq-q" id="fq-2" aria-expanded="false" aria-controls="fa-2"><span class="faq-n" aria-hidden="true">02</span><span class="faq-t">¿Mi propietario tiene que usar ImHomi?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-2" role="region" aria-labelledby="fq-2"><div><div class="faq-in">
+          <p>Para llevar el contrato en ImHomi, sí: cada parte acepta los términos desde su cuenta. Pero el alquiler no tiene que haber empezado acá. Generás un código desde la app, se lo pasás y con eso <strong>se une a la propiedad</strong>.</p>
+          <p>El código sirve una sola vez y dice hasta cuándo vale. Y funciona en las dos direcciones: quien llegó primero trae al otro.</p>
+        </div></div></div>
+      </li>
+      <li class="faq-item" style="--c:var(--coral-l)">
+        <h3><button type="button" class="faq-q" id="fq-3" aria-expanded="false" aria-controls="fa-3"><span class="faq-n" aria-hidden="true">03</span><span class="faq-t">¿Qué es un anuncio verificado?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-3" role="region" aria-labelledby="fq-3"><div><div class="faq-in">
+          <p>Uno cuyo dueño fue a la propiedad, tomó <strong>tres fotos con la cámara</strong> —el exterior, el interior y un detalle, nada de la galería— y marcó ahí mismo el punto en el mapa. Soporte lo revisa antes de mostrar la insignia.</p>
+          <p>Esas tres fotos son privadas: las ve solo el equipo de soporte.</p>
+        </div></div></div>
+      </li>
+      <li class="faq-item faq-item--pets" style="--c:var(--teal-l)">
+        <h3><button type="button" class="faq-q" id="fq-4" aria-expanded="false" aria-controls="fa-4"><span class="faq-n" aria-hidden="true">04</span><span class="faq-t">¿Puedo buscar con mascotas?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-4" role="region" aria-labelledby="fq-4"><div><div class="faq-in">
+          <p><strong>Claro, que nadie se quede afuera.</strong> «Mascotas» es uno de los filtros de la búsqueda, lo podés sumar a una alerta y cada anuncio dice si las acepta.</p>
+          <!-- El perro y el gato de la ilustración del cierre (mismas figuras, mismos defs), que se asoman -->
+          <svg class="faq-pets" viewBox="764 1228 150 84" aria-hidden="true">
+            <g class="perro">
+              <use href="#rpPerroCuerpo"/>
+              <g class="p-cola"><use href="#rpPerroCola"/></g>
+              <g class="p-cabeza"><use href="#rpPerroCabeza"/><circle class="p-ojo" cx="793.5" cy="1248.5" r="2.4"/>
+                <g class="p-oreja"><use href="#rpPerroOreja"/></g></g>
+            </g>
+            <g class="gato" transform="translate(911 1226) scale(-.8 .8)">
+              <g class="g-cola"><use href="#rpGatoCola"/></g>
+              <use href="#rpGatoCuerpo"/>
+              <g class="g-oreja"><use href="#rpGatoOreja"/></g>
+            </g>
+          </svg>
+        </div></div></div>
+      </li>
+      <li class="faq-item" style="--c:var(--gold)">
+        <h3><button type="button" class="faq-q" id="fq-5" aria-expanded="false" aria-controls="fa-5"><span class="faq-n" aria-hidden="true">05</span><span class="faq-t">¿Puedo buscar en colones o en dólares?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-5" role="region" aria-labelledby="fq-5"><div><div class="faq-in">
+          <p>En la que te quede más cómoda. El precio se filtra en colones o en dólares, y para convertir usamos el tipo de cambio que publica el Ministerio de Hacienda.</p>
+        </div></div></div>
+      </li>
+      <li class="faq-item" style="--c:var(--coral-l)">
+        <h3><button type="button" class="faq-q" id="fq-6" aria-expanded="false" aria-controls="fa-6"><span class="faq-n" aria-hidden="true">06</span><span class="faq-t">¿Qué pasa con mis datos?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-6" role="region" aria-labelledby="fq-6"><div><div class="faq-in">
+          <p>Guardamos solo lo que hace falta para que la app funcione. <strong>No vendemos tus datos</strong>, no hay publicidad ni rastreo, y este sitio no usa cookies. Tu correo no se publica, y las señas exactas de una propiedad las ve solo quien tiene una visita confirmada.</p>
+          <p>Podés bajar una copia de todo lo que guardamos, al instante, y eliminar tu cuenta cuando quieras, también sin la app.</p>
+          <p class="faq-links"><a href="privacy.html">Política de privacidad</a><a href="mis-datos.html">Descargar mis datos</a><a href="eliminar-cuenta.html">Eliminar tu cuenta</a></p>
+        </div></div></div>
+      </li>
+      <li class="faq-item" style="--c:var(--teal-l)">
+        <h3><button type="button" class="faq-q" id="fq-7" aria-expanded="false" aria-controls="fa-7"><span class="faq-n" aria-hidden="true">07</span><span class="faq-t">¿Cuándo sale?</span><span class="faq-pm" aria-hidden="true"></span></button></h3>
+        <div class="faq-a" id="fa-7" role="region" aria-labelledby="fq-7"><div><div class="faq-in">
+          <p>Pronto, y primero en Costa Rica, para iPhone y Android. Estamos afinando los últimos detalles. Si querés probarla antes que nadie, elegí lo tuyo <a href="#descargar">aquí abajo</a> y escribinos.</p>
+        </div></div></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== 09 · CIERRE ==================== -->
 <section class="sec" id="descargar" style="padding-bottom:0">
   <div class="wrap">
     <div class="cta-box">
-      <div>
-        <span class="eyebrow" data-reveal>Pronto</span>
+      <div class="cta-copy">
+        <span class="eyebrow" data-reveal>Sumate antes que nadie</span>
         <h2 data-split style="margin-top:14px">Tu próximo alquiler, <span class="serif">de principio a fin</span></h2>
-        <p data-reveal style="--d:3">Estamos terminando ImHomi en Costa Rica. Si querés probarla antes que nadie o publicar tu propiedad desde el primer día, escribinos.</p>
-        <div class="badges" data-reveal style="--d:4">
-          <span class="badge magnet"><span class="soon">Pronto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.29-.88-2.31-3.5zM14.9 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.97-.49 2.58-1.21z"/></svg><span><small>Descargalo en</small><b>App Store</b></span></span>
-          <span class="badge magnet"><span class="soon">Pronto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1zm12.6 6.3L13.1 11l-9-9c.2-.1.5-.1.7 0l11.4 6.5zM17.9 9.6l2.4 1.4c.7.4.7 1.6 0 2l-2.4 1.4-2.7-2.4 2.7-2.4zM13.1 13l3.1 2.5-11.4 6.5c-.2.1-.5.1-.7 0l9-9z"/></svg><span><small>Disponible en</small><b>Google Play</b></span></span>
-        </div>
-        <p class="mail" data-reveal style="--d:5">¿Consultas? <a href="mailto:hola@imhomi.com">hola@imhomi.com</a></p>
+        <p data-reveal style="--d:3">Estamos terminando ImHomi en Costa Rica. Contanos en qué andás y te escribimos para que la pruebes: el correo ya va escrito, solo le agregás lo tuyo.</p>
       </div>
 
       <div class="ruta" id="ruta" aria-hidden="true">
@@ -736,6 +964,15 @@
             <mask id="rpCabeza" maskUnits="userSpaceOnUse" x="700" y="1200" width="250" height="150"><polygon points="760,1230 808,1230 808,1255 800.5,1259.5 796,1265 786,1267 760,1267" fill="#fff"/><polygon points="787,1234 800.5,1234 800.5,1247.5 787,1247.5" fill="#000"/></mask>
             <mask id="rpOreja" maskUnits="userSpaceOnUse" x="700" y="1200" width="250" height="150"><polygon points="785,1233 802,1233 802,1250 785,1250" fill="#fff"/></mask>
             <mask id="rpCola" maskUnits="userSpaceOnUse" x="700" y="1200" width="250" height="150"><polygon points="828.5,1293.5 880,1285 880,1320 826.5,1320" fill="#fff"/></mask>
+            <!-- Las piezas del perro y el gato, una sola vez: las usan la ruta, la pregunta de mascotas,
+                 Confianza y el equipo. Sin color propio: cada lugar les pone el suyo. -->
+            <g id="rpPerroCuerpo"><use href="#rpPerro" mask="url(#rpCuerpo)"/><circle cx="794" cy="1262" r="5"/><circle cx="788.5" cy="1265" r="3"/><circle cx="831.5" cy="1302" r="3"/><circle cx="831" cy="1304.4" r="2.3"/><circle cx="829.3" cy="1302.6" r="2"/></g>
+            <use id="rpPerroCola" href="#rpPerro" mask="url(#rpCola)"/>
+            <use id="rpPerroCabeza" href="#rpPerro" mask="url(#rpCabeza)"/>
+            <use id="rpPerroOreja" href="#rpPerro" mask="url(#rpOreja)"/>
+            <path id="rpGatoCola" d="M18 97 C 2 95 -5 77 2 64 C 6 57 13 58 12 64 C 9 72 10 86 22 92"/>
+            <g id="rpGatoCuerpo"><path d="M20 100 C 8 99 7 83 13 72 C 19 61 29 55 38 50 C 43 47 46 44 47 40 L 61 42 C 63 52 62 62 60 70 C 59 80 60 92 63 100 Z"/><ellipse cx="55" cy="31" rx="12" ry="11"/><circle cx="63.5" cy="34" r="5"/><path d="M45 27 L 46 11 L 53.5 21 Z"/></g>
+            <path id="rpGatoOreja" d="M57 20 L 64 8 L 66.5 26 Z"/>
             <radialGradient id="rutaGlow"><stop offset="0%" stop-color="#FFC24D" stop-opacity=".75"/><stop offset="100%" stop-color="#FFC24D" stop-opacity="0"/></radialGradient></defs>
           <path class="ruta-fantasma" d="M100 184 H660 A45 45 0 0 1 660 274 H360 A45 45 0 0 0 360 406 H820"/>
           <path class="asfalto" d="M70 230 H640 A45 45 0 0 1 640 320 H330 A45 45 0 0 0 330 452 H850"/>
@@ -765,43 +1002,74 @@
             <g><circle class="cabeza" cx="732" cy="420" r="15"/><path class="cuerpo-p" d="M715 460 c 0 -13 7.6 -23 17 -23 c 9.4 0 17 10 17 23 v 42 h -34 Z"/><rect class="pierna" x="717" y="500" width="12" height="36" rx="3"/><rect class="pierna" x="735" y="500" width="12" height="36" rx="3"/></g>
             <!-- El perro y el gato de la escena de la app (lienzo del inicio), en sus coordenadas y a escala de la familia -->
             <g class="mascotas" transform="translate(221.7 -377) scale(.7)" fill="#17171A">
+              <g class="m-salto">
               <g class="perro">
-                <use href="#rpPerro" mask="url(#rpCuerpo)"/><circle cx="794" cy="1262" r="5"/><circle cx="788.5" cy="1265" r="3"/><circle cx="831.5" cy="1302" r="3"/><circle cx="831" cy="1304.4" r="2.3"/><circle cx="829.3" cy="1302.6" r="2"/>
-                <g class="p-cola"><use href="#rpPerro" mask="url(#rpCola)"/></g>
-                <g class="p-cabeza"><use href="#rpPerro" mask="url(#rpCabeza)"/><circle cx="793.5" cy="1248.5" r="2.4"/>
-                  <g class="p-oreja"><use href="#rpPerro" mask="url(#rpOreja)"/></g></g>
+                <use href="#rpPerroCuerpo"/>
+                <g class="p-cola"><use href="#rpPerroCola"/></g>
+                <g class="p-cabeza"><use href="#rpPerroCabeza"/>
+                  <g class="p-oreja"><use href="#rpPerroOreja"/></g></g>
               </g>
               <g class="gato" transform="translate(911 1226) scale(-.8 .8)">
-                <g class="g-cola"><path d="M18 97 C 2 95 -5 77 2 64 C 6 57 13 58 12 64 C 9 72 10 86 22 92"/></g>
-                <path d="M20 100 C 8 99 7 83 13 72 C 19 61 29 55 38 50 C 43 47 46 44 47 40 L 61 42 C 63 52 62 62 60 70 C 59 80 60 92 63 100 Z"/>
-                <ellipse cx="55" cy="31" rx="12" ry="11"/><circle cx="63.5" cy="34" r="5"/>
-                <path d="M45 27 L 46 11 L 53.5 21 Z"/>
-                <path class="g-oreja" d="M57 20 L 64 8 L 66.5 26 Z"/>
+                <g class="g-cola"><use href="#rpGatoCola"/></g>
+                <use href="#rpGatoCuerpo"/>
+                <g class="g-oreja"><use href="#rpGatoOreja"/></g>
+              </g>
               </g>
             </g>
           </g>
         </svg>
       </div>
+
+      <ul class="quien" aria-label="Escribinos según lo que buscás">
+        <li data-reveal style="--d:2"><a class="quien-op" href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi%3A%20busco%20d%C3%B3nde%20vivir&amp;body=%C2%A1Hola%2C%20ImHomi%21%0A%0ABusco%20d%C3%B3nde%20vivir%20y%20quiero%20probar%20la%20app%20antes%20que%20nadie.%0A%0A%C2%BFQu%C3%A9%20busco%3F%20%28casa%2C%20apartamento%20o%20cuarto%29%3A%20%0A%C2%BFEn%20qu%C3%A9%20zona%3F%3A%20%0A%C2%BFPara%20cu%C3%A1ndo%3F%3A%20%0A%C2%BFCon%20mascotas%3F%3A%20%0A%0A%C2%A1Gracias%21">
+          <span class="quien-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
+          <span class="quien-t"><b>Busco dónde vivir</b><small>Casa, apartamento o cuarto</small></span>
+          <span class="quien-go"><span aria-hidden="true">Escribinos <span class="arr">→</span></span><span class="sr">: abre tu correo con el mensaje ya escrito</span></span>
+        </a></li>
+        <li data-reveal style="--d:3"><a class="quien-op quien-op--g" href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi%3A%20cuartos%20y%20roomies&amp;body=%C2%A1Hola%2C%20ImHomi%21%0A%0AQuiero%20probar%20la%20app%20para%20compartir%20casa.%0A%0A%C2%BFBusco%20cuarto%20o%20busco%20roomie%3F%3A%20%0A%C2%BFEn%20qu%C3%A9%20zona%3F%3A%20%0A%C2%BFPara%20cu%C3%A1ndo%3F%3A%20%0A%0A%C2%A1Gracias%21">
+          <span class="quien-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-door"/></svg></span>
+          <span class="quien-t"><b>Comparto o busco cuarto</b><small>Busco roomie o un cuarto libre</small></span>
+          <span class="quien-go"><span aria-hidden="true">Escribinos <span class="arr">→</span></span><span class="sr">: abre tu correo con el mensaje ya escrito</span></span>
+        </a></li>
+        <li data-reveal style="--d:4"><a class="quien-op quien-op--c" href="mailto:hola@imhomi.com?subject=Quiero%20publicar%20mi%20propiedad%20en%20ImHomi&amp;body=%C2%A1Hola%2C%20ImHomi%21%0A%0ATengo%20una%20propiedad%20y%20quiero%20publicarla%20desde%20el%20primer%20d%C3%ADa.%0A%0A%C2%BFQu%C3%A9%20es%3F%20%28casa%2C%20apartamento%20o%20cuartos%29%3A%20%0A%C2%BFEn%20qu%C3%A9%20zona%3F%3A%20%0A%C2%BFPara%20cu%C3%A1ndo%20queda%20libre%3F%3A%20%0A%0A%C2%A1Gracias%21">
+          <span class="quien-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-house"/></svg></span>
+          <span class="quien-t"><b>Tengo una propiedad</b><small>Publicala gratis desde el primer día</small></span>
+          <span class="quien-go"><span aria-hidden="true">Escribinos <span class="arr">→</span></span><span class="sr">: abre tu correo con el mensaje ya escrito</span></span>
+        </a></li>
+      </ul>
+
+      <p class="stores" data-reveal style="--d:5">
+        <span class="stores-soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.05 12.54c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.61-1.7-3.18-1.72-1.35-.14-2.64.8-3.33.8-.69 0-1.75-.78-2.87-.76-1.48.02-2.84.86-3.6 2.18-1.53 2.66-.39 6.6 1.1 8.76.73 1.06 1.6 2.25 2.74 2.2 1.1-.04 1.51-.71 2.84-.71 1.32 0 1.7.71 2.86.69 1.18-.02 1.93-1.08 2.65-2.14.84-1.23 1.18-2.42 1.2-2.48-.03-.01-2.29-.88-2.31-3.5zM14.9 5.6c.6-.74 1.01-1.76.9-2.78-.87.04-1.93.58-2.56 1.31-.56.65-1.05 1.69-.92 2.68.97.08 1.97-.49 2.58-1.21z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 2.2c-.3.3-.5.8-.5 1.4v16.8c0 .6.2 1.1.5 1.4l.1.1 9.4-9.4v-.2L3.7 2.1l-.1.1zm12.6 6.3L13.1 11l-9-9c.2-.1.5-.1.7 0l11.4 6.5zM17.9 9.6l2.4 1.4c.7.4.7 1.6 0 2l-2.4 1.4-2.7-2.4 2.7-2.4zM13.1 13l3.1 2.5-11.4 6.5c-.2.1-.5.1-.7 0l9-9z"/></svg>Pronto en App Store y Google Play</span>
+        <span class="stores-mail">¿Otra consulta? <a href="mailto:hola@imhomi.com">hola@imhomi.com</a></span>
+      </p>
     </div>
   </div>
 </section>
 </main>
 
-<!-- ==================== 08 · PIE ==================== -->
+<!-- ==================== 10 · PIE ==================== -->
 <footer class="foot" id="foot">
   <div class="wrap">
     <div class="foot-top">
-      <a href="#inicio" class="logo" aria-label="ImHomi, inicio">ImHom<span class="idot">ı</span></a>
+      <a href="#inicio" class="logo"><span class="logo-t" aria-hidden="true">ImHom<span class="idot">ı</span></span><span class="sr">ImHomi</span></a>
       <nav aria-label="Pie de página">
-        <a href="#diferencia">La diferencia</a><a href="#capacidades">Qué podés hacer</a><a href="#solo-aca">Solo acá</a><a href="#confianza">Confianza</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
+        <a href="#diferencia">La diferencia</a><a href="#capacidades">Qué podés hacer</a><a href="#solo-aca">Solo acá</a><a href="#confianza">Confianza</a><a href="#equipo">Equipo</a><a href="#preguntas">Preguntas</a><a href="privacy.html">Privacidad</a><a href="terms.html">Términos</a><a href="eliminar-cuenta.html">Eliminar tu cuenta</a><a href="mailto:hola@imhomi.com" class="mail-l">hola@imhomi.com</a>
       </nav>
     </div>
     <div class="giant" id="giant" aria-hidden="true"><span class="g-out">ImHom<span>i</span></span><span class="g-fill" id="gFill">ImHom<span>i</span></span></div>
-    <div class="foot-bot"><span>© 2026 ImHomi. Hecho en Costa Rica.</span><a href="https://www.dimonkey.com" target="_blank" rel="noopener">Un producto de <span class="dm">DiMonkey</span></a></div>
+    <div class="foot-bot"><span>© 2026 ImHomi. Hecho en Costa Rica, de principio a fin.</span><a href="https://www.dimonkey.com" target="_blank" rel="noopener">Un producto de <span class="dm">DiMonkey</span></a></div>
   </div>
 </footer>
 
-<script src="js/site.js"></script>
-<script src="js/home.js"></script>
+<!-- Teléfono: la invitación queda a mano entre el hero y el cierre (que ya tiene sus opciones). -->
+<div class="dock" id="dock">
+  <div class="dock-in">
+    <span class="dock-t"><b>Sumate antes que nadie</b><small>Publicar es <em>gratis</em></small></span>
+    <a href="mailto:hola@imhomi.com?subject=Quiero%20probar%20ImHomi" class="btn btn--coral btn--sm">Quiero probarla</a>
+  </div>
+</div>
+
+<script src="js/site.js?v=3377a180a2"></script>
+<script src="js/home.js?v=e7f8e3f49e"></script>
 </body>
 </html>
